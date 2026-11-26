@@ -600,13 +600,126 @@
       filter: drop-shadow(0 10px 18px rgba(27,40,52,0.26));
     }
 
-    .hero-date-line {
+    .hero-date-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.55rem;
       font-family: 'Playfair Display', serif;
-      font-size: clamp(0.95rem, 3vw, 1.15rem);
-      letter-spacing: 0.16em;
+      font-size: clamp(0.92rem, 2.9vw, 1.12rem);
+      letter-spacing: 0.14em;
       color: var(--ink);
-      margin-bottom: 1.2rem;
+      background: rgba(255,255,255,0.62);
+      border: 1px dashed rgba(43,95,126,0.45);
+      border-radius: 50px;
+      padding: 0.48rem 1.35rem;
+      margin: 0 auto 1.15rem;
       direction: ltr;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease, box-shadow 0.4s ease;
+    }
+    .hero-date-btn:hover {
+      background: var(--white);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15,39,54,0.12);
+    }
+    .hero-date-btn:active { transform: scale(0.97); }
+    .hero-date-btn small {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.78rem; letter-spacing: normal;
+      color: var(--slate-blue);
+    }
+
+    /* ══════════════════════════════════════════
+       MOBILE CALENDAR PICKER MODAL
+    ══════════════════════════════════════════ */
+    #cal-modal {
+      position: fixed; inset: 0;
+      z-index: 10002;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      background: rgba(10, 25, 36, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #cal-modal.open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    .cal-sheet {
+      position: relative;
+      width: min(400px, 100%);
+      border-radius: 16px;
+      border: 1.4px solid var(--gold);
+      padding: clamp(1.5rem, 4.5vw, 2rem) clamp(1.2rem, 4vw, 1.75rem);
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(4, 12, 20, 0.55);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cal-modal.open .cal-sheet {
+      transform: translateY(0) scale(1);
+    }
+    .cal-sheet::before {
+      content: ''; position: absolute; inset: 8px;
+      border: 1px solid rgba(200,157,60,0.28);
+      border-radius: 10px; pointer-events: none;
+    }
+    .cal-close {
+      position: absolute; top: 14px; left: 14px;
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid rgba(27,40,52,0.22);
+      background: rgba(255,255,255,0.8);
+      color: var(--ink); font-size: 0.85rem;
+      cursor: pointer; z-index: 3;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s ease, background 0.2s ease;
+    }
+    .cal-close:hover { background: var(--white); transform: rotate(90deg); }
+    .cal-sheet h3 {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.25rem; color: var(--royal-teal);
+      line-height: 1.85; margin-bottom: 0.25rem;
+    }
+    .cal-sheet-meta {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.92rem; color: var(--ink-soft);
+      line-height: 2; margin-bottom: 1.15rem;
+    }
+    .cal-options {
+      display: flex; flex-direction: column; gap: 0.7rem;
+      position: relative; z-index: 2;
+    }
+    .cal-opt-btn {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 0.75rem 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .cal-opt-btn.primary {
+      background: linear-gradient(135deg, var(--royal-teal), var(--slate-blue));
+      color: var(--gold-lt);
+      border: 1px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(15,39,54,0.24);
+    }
+    .cal-opt-btn.secondary {
+      background: var(--white);
+      color: var(--royal-teal);
+      border: 1px solid rgba(43,95,126,0.45);
+      box-shadow: 0 6px 16px rgba(15,39,54,0.08);
+    }
+    .cal-opt-btn:hover { transform: translateY(-2px); }
+    .cal-opt-btn:active { transform: scale(0.97); }
+    .cal-opt-btn .ur { font-size: 0.96rem; font-weight: 700; line-height: 1.8; }
+    .cal-opt-btn small {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.74rem; letter-spacing: 0.16em;
+      text-transform: uppercase; opacity: 0.85;
+      direction: ltr; margin-top: -2px;
     }
 
     .hero-actions {
@@ -1200,10 +1313,13 @@
 
         <svg class="hero-heart-seal" aria-hidden="true"><use href="#gold-heart"/></svg>
 
-        <div class="hero-date-line">31 / 12 / 2026 &nbsp;•&nbsp; 8:00 PM</div>
+        <button type="button" class="hero-date-btn" data-cal-trigger>
+          <span>31 / 12 / 2026 &nbsp;•&nbsp; 8:00 PM</span>
+          <small class="ur">(کیلنڈر میں شامل کریں)</small>
+        </button>
 
         <div class="hero-actions">
-          <button type="button" class="stationery-btn ur" id="cal-btn">کیلنڈر میں محفوظ کریں</button>
+          <button type="button" class="stationery-btn ur" id="cal-btn" data-cal-trigger>کیلنڈر میں محفوظ کریں</button>
           <button type="button" class="stationery-btn ur" id="share-btn">دعوت نامہ شیئر کریں</button>
         </div>
       </div>
@@ -1253,6 +1369,7 @@
           جمعرات، 31 دسمبر 2026
           <span class="insert-sub">Thursday, 31 December 2026</span>
         </p>
+        <button type="button" class="insert-btn ur" data-cal-trigger>کیلنڈر میں شامل کریں</button>
       </div>
 
       <div class="insert-card stock-sage reveal">
@@ -1263,6 +1380,7 @@
           نکاح: رات 8:00 بجے
           <span class="insert-sub">Reception 6:30 PM · Nikah 8:00 PM</span>
         </p>
+        <button type="button" class="insert-btn ur" data-cal-trigger>وقت محفوظ کریں</button>
       </div>
 
       <div class="insert-card stock-blush reveal">
@@ -1294,6 +1412,28 @@
   </section>
 
 </main>
+
+<!-- ═══════════════ MOBILE CALENDAR PICKER MODAL ═══════════════ -->
+<div id="cal-modal" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+  <div class="cal-sheet cotton-paper">
+    <button type="button" class="cal-close" id="cal-close-btn" aria-label="بند کریں">✕</button>
+    <h3 class="ur" id="cal-modal-title">کیلنڈر میں تقریب شامل کریں</h3>
+    <p class="cal-sheet-meta ur">
+      دعوتِ نکاح — عبداللہ سعید<br>
+      جمعرات، 31 دسمبر 2026 · رات 8:00 بجے
+    </p>
+    <div class="cal-options">
+      <a id="gcal-link" class="cal-opt-btn primary" target="_blank" rel="noopener">
+        <span class="ur">گوگل کیلنڈر میں شامل کریں</span>
+        <small>Google Calendar (Android / Web)</small>
+      </a>
+      <button type="button" id="ics-download-btn" class="cal-opt-btn secondary">
+        <span class="ur">آئی فون / فون کیلنڈر (.ics)</span>
+        <small>Apple Calendar / Device Calendar</small>
+      </button>
+    </div>
+  </div>
+</div>
 
 <!-- 5. FOOTER -->
 <footer id="footer">
@@ -1503,30 +1643,69 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-  /* Save to Calendar (.ics) */
-  document.getElementById('cal-btn').addEventListener('click', () => {
+  /* Mobile & Desktop Calendar Integration (Google Calendar + Apple/Phone .ics) */
+  const calModal = document.getElementById('cal-modal');
+  const gcalLink = document.getElementById('gcal-link');
+
+  const gcalParams = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'نکاح کی تقریب — عبداللہ سعید | Nikah Ceremony',
+    dates: '20261231T150000Z/20261231T180000Z',
+    details: 'آپ کو عبداللہ سعید کے نکاح کی بابرکت تقریب میں شرکت کی پُرخلوص دعوت دی جاتی ہے۔\nReception: 6:30 PM | Nikah: 8:00 PM',
+    location: 'Grand Nikah Marquee / Masjid'
+  });
+  gcalLink.href = `https://calendar.google.com/calendar/render?${gcalParams.toString()}`;
+
+  function openCalModal() {
+    calModal.classList.add('open');
+  }
+  function closeCalModal() {
+    calModal.classList.remove('open');
+  }
+
+  document.querySelectorAll('[data-cal-trigger]').forEach(btn => {
+    btn.addEventListener('click', openCalModal);
+  });
+  document.getElementById('cal-close-btn').addEventListener('click', closeCalModal);
+  calModal.addEventListener('click', e => {
+    if (e.target === calModal) closeCalModal();
+  });
+  gcalLink.addEventListener('click', () => {
+    setTimeout(closeCalModal, 350);
+  });
+
+  document.getElementById('ics-download-btn').addEventListener('click', () => {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'PRODID:-//Abdullah Saeed Nikah//UR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
       'BEGIN:VEVENT',
       'UID:abdullah-saeed-nikah-2026@invite',
       'DTSTAMP:20261126T120000Z',
       'DTSTART:20261231T150000Z',
       'DTEND:20261231T180000Z',
       'SUMMARY:Nikah Ceremony — Abdullah Saeed',
-      'DESCRIPTION:Cordial invitation to the blessed Nikah ceremony of Abdullah Saeed.',
+      'DESCRIPTION:Cordial invitation to the blessed Nikah ceremony of Abdullah Saeed. Reception 6:30 PM, Nikah 8:00 PM.',
       'LOCATION:Grand Nikah Marquee / Masjid',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT2H',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Reminder: Abdullah Saeed Nikah Ceremony today at 8:00 PM',
+      'END:VALARM',
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
+    link.href = dataUri;
     link.download = 'Abdullah-Saeed-Nikah.ics';
+    document.body.appendChild(link);
     link.click();
-    URL.revokeObjectURL(link.href);
-    showToast('تقریب کی تاریخ کیلنڈر کے لیے محفوظ ہو گئی');
+    link.remove();
+    closeCalModal();
+    showToast('تقریب کی تاریخ آپ کے کیلنڈر کے لیے محفوظ ہو گئی');
   });
 
   /* Share Invitation */
