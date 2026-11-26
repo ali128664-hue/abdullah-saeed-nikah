@@ -3,47 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0E1F18" />
+  <meta name="theme-color" content="#16384C" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="googlebot" content="noindex, nofollow" />
   <title>دعوتِ نکاح — عبداللہ سعید | Abdullah Saeed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     /* ══════════════════════════════════════════
-       2026 COUTURE EDITORIAL TOKENS
-       Emerald Noir • Warm Silk Ivory • Brushed Champagne
+       COLOR PALETTE — VIBRANT ROYAL BOTANICAL
     ══════════════════════════════════════════ */
     :root {
-      --emerald:       #0E1F18;
-      --emerald-deep:  #08120E;
-      --emerald-soft:  #173126;
-      --gold:          #C6A45E;
-      --gold-lt:       #EAD9B1;
-      --gold-dk:       #8F7032;
-      --silk:          #F9F6F0;
-      --stone:         #F1ECE1;
-      --card:          #FFFFFF;
-      --ink:           #181A19;
-      --ink-mid:       #4F5450;
-      --line:          rgba(198,164,94,0.34);
-      --line-dark:     rgba(14,31,24,0.1);
-      --shadow-sm:     0 10px 30px rgba(8,18,14,0.06);
-      --shadow-md:     0 24px 60px rgba(8,18,14,0.11);
-      --shadow-lg:     0 36px 90px rgba(0,0,0,0.58);
-      --radius:        18px;
+      --navy-deep:    #0F2736;
+      --royal-teal:   #194258;
+      --slate-blue:   #2B5F7E;
+      --cerulean:     #4C84A6;
+      --sage:         #476E5D;
+      --sage-soft:    #ECF3EE;
+      --sky-soft:     #EBF2F7;
+      --blush:        #CE7872;
+      --blush-soft:   #FBEEEC;
+      --cream-gold:   #FAF2E1;
+      --gold:         #C89D3C;
+      --gold-lt:      #F5DF9D;
+      --gold-dk:      #8C661A;
+      --paper:        #FAF6EE;
+      --paper-edge:   #E9DFCC;
+      --ink:          #1B2834;
+      --ink-soft:     #495966;
+      --white:        #FFFFFF;
+      --shadow-card:  0 24px 60px rgba(9, 25, 36, 0.34);
+      --shadow-soft:  0 12px 32px rgba(9, 25, 36, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      background: var(--silk);
       color: var(--ink);
       overflow-x: hidden;
       direction: rtl;
       -webkit-font-smoothing: antialiased;
+      background-color: #133144;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(206, 120, 114, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 88% 14%, rgba(76, 132, 166, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 82% 56%, rgba(200, 157, 60, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 18% 72%, rgba(71, 110, 93, 0.36) 0%, transparent 48%),
+        linear-gradient(165deg, #133144 0%, #1D495E 38%, #214B4C 68%, #143040 100%);
     }
     body.modal-open { overflow: hidden; }
     h1, h2, h3, p, span, a, button { word-break: break-word; overflow-wrap: break-word; }
@@ -51,232 +64,209 @@
     .ar { font-family: 'Amiri', serif; letter-spacing: normal !important; }
     * { -webkit-tap-highlight-color: transparent; }
 
-    /* ══════════════════════════════════════════
-       SCROLL PROGRESS LINE
-    ══════════════════════════════════════════ */
-    #progress-bar {
-      position: fixed; top: 0; left: 0;
-      height: 2.5px; width: 0%;
-      background: linear-gradient(90deg, var(--gold-dk), var(--gold), var(--gold-lt));
-      z-index: 9990;
-      transition: width 0.08s linear;
+    /* Cotton Paper Texture Overlay Class */
+    .cotton-paper {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.65) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(232,217,190,0.4) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
     }
 
     /* ══════════════════════════════════════════
-       NEW: SPLIT-CURTAIN GLASS OPENING POPUP
+       SCROLL PROGRESS
+    ══════════════════════════════════════════ */
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--blush), var(--gold), var(--cerulean));
+      z-index: 9990; transition: width 0.08s linear;
+    }
+
+    /* ══════════════════════════════════════════
+       OPENING POPUP — PRINTED ARCH CARD ON SILK
     ══════════════════════════════════════════ */
     #welcome-modal {
       position: fixed; inset: 0;
       z-index: 10000;
       display: flex; align-items: center; justify-content: center;
       padding: clamp(0.85rem, 3.5vw, 2rem);
-      transition: visibility 0.9s ease;
+      background:
+        radial-gradient(circle at 22% 20%, rgba(206,120,114,0.28), transparent 46%),
+        radial-gradient(circle at 82% 75%, rgba(76,132,166,0.34), transparent 48%),
+        rgba(12, 30, 42, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
     #welcome-modal.closing {
-      visibility: hidden;
-      pointer-events: none;
+      opacity: 0; visibility: hidden; pointer-events: none;
     }
-
-    /* Split Emerald Silk Curtains */
-    .curtain {
-      position: fixed; top: 0; bottom: 0; width: 50.5%;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(28,58,46,0.92), rgba(8,18,14,0.99));
-      z-index: 1;
-      transition: transform 0.9s cubic-bezier(.77,0,.18,1);
-    }
-    .curtain-left  { left: 0; border-right: 1px solid rgba(198,164,94,0.28); }
-    .curtain-right { right: 0; border-left: 1px solid rgba(198,164,94,0.28); }
-    #welcome-modal.closing .curtain-left  { transform: translateX(-102%); }
-    #welcome-modal.closing .curtain-right { transform: translateX(102%); }
-
-    /* Ambient Breathing Aura */
-    .modal-aura {
-      position: fixed; inset: 0; z-index: 2; pointer-events: none;
-      background: radial-gradient(circle at 50% 42%, rgba(198,164,94,0.16), transparent 56%);
-      transition: opacity 0.6s ease;
-    }
-    #welcome-modal.closing .modal-aura { opacity: 0; }
-
-    /* Modern Chamfered Glass Atelier Card */
-    .modal-atelier {
-      position: relative; z-index: 3;
-      width: min(470px, 100%);
-      max-height: 92svh;
-      overflow-y: auto;
-      background: linear-gradient(165deg, rgba(22,45,35,0.94) 0%, rgba(10,22,17,0.97) 100%);
-      border: 1px solid rgba(198,164,94,0.48);
-      border-radius: 22px;
-      padding: clamp(1.85rem, 5vw, 2.85rem) clamp(1.25rem, 4.5vw, 2.4rem);
-      text-align: center;
-      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(234,217,177,0.18);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      animation: cardReveal 0.8s cubic-bezier(.22,1,.36,1) both;
-      transition: transform 0.55s cubic-bezier(.22,1,.36,1), opacity 0.45s ease;
-    }
-    .modal-atelier::before {
-      content: '';
-      position: absolute; inset: 9px;
-      border: 0.5px solid rgba(198,164,94,0.28);
-      border-radius: 15px;
-      pointer-events: none;
-    }
-    #welcome-modal.closing .modal-atelier {
-      transform: translateY(-22px) scale(0.96);
+    #welcome-modal.closing .popup-card-wrap {
+      transform: translateY(-24px) scale(0.96);
       opacity: 0;
     }
 
-    .modal-close {
-      position: absolute; top: 18px; left: 18px;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(198,164,94,0.36);
-      background: rgba(255,255,255,0.04);
-      color: var(--gold-lt);
-      font-size: 0.85rem;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 4;
-      transition: background 0.25s, transform 0.25s;
-    }
-    .modal-close:hover { background: rgba(198,164,94,0.2); transform: rotate(90deg); }
-
-    .modal-top-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.6rem;
-      direction: ltr;
-    }
-
-    .modal-bismillah {
-      font-family: 'Amiri', serif;
-      font-size: clamp(1.38rem, 4.6vw, 1.9rem);
-      color: var(--gold-lt);
-      line-height: 1.85;
-      margin-bottom: 0.9rem;
-    }
-
-    /* Architectural Octagram Monogram Crest */
-    .monogram-emblem {
+    .popup-card-wrap {
       position: relative;
-      width: 78px; height: 78px;
-      margin: 0 auto 1rem;
+      width: min(440px, 100%);
+      max-height: 92svh;
+      overflow-y: auto;
+      border-radius: 10px;
+      padding: clamp(0.85rem, 2.8vw, 1.25rem);
+      box-shadow: 0 34px 85px rgba(4, 14, 22, 0.65);
+      animation: cardLiftIn 0.7s cubic-bezier(.22,1,.36,1) both;
+      transition: transform 0.55s ease, opacity 0.45s ease;
+    }
+
+    .popup-arch-frame {
+      position: relative;
+      border: 1.6px solid var(--ink);
+      border-radius: 210px 210px 4px 4px;
+      padding: clamp(3.3rem, 9vw, 4.2rem) clamp(1.1rem, 4vw, 2rem) clamp(2rem, 5vw, 2.5rem);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .floral-tr {
+      position: absolute; top: -16px; right: -16px;
+      width: clamp(118px, 31vw, 175px);
+      height: clamp(118px, 31vw, 175px);
+      pointer-events: none; z-index: 2;
+    }
+    .floral-bl {
+      position: absolute; bottom: -16px; left: -16px;
+      width: clamp(110px, 28vw, 160px);
+      height: clamp(110px, 28vw, 160px);
+      transform: rotate(180deg);
+      pointer-events: none; z-index: 2;
+    }
+
+    .modal-close {
+      position: absolute; top: 14px; left: 14px;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(27,40,52,0.22);
+      background: rgba(255,255,255,0.75);
+      color: var(--ink);
+      font-size: 0.9rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      color: var(--gold);
+      z-index: 5; transition: background 0.2s, transform 0.2s;
     }
-    .monogram-emblem svg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-    }
-    .monogram-emblem span {
-      position: relative; z-index: 2;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem; font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--gold-lt);
-      direction: ltr;
+    .modal-close:hover { background: var(--white); transform: rotate(90deg); }
+
+    .popup-content { position: relative; z-index: 3; }
+
+    .popup-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+      color: var(--royal-teal);
+      line-height: 1.75;
+      margin-bottom: 0.35rem;
     }
 
-    .modal-guest-line {
-      display: inline-block;
-      padding: 0.22rem 1rem;
-      border-top: 0.5px solid rgba(198,164,94,0.35);
-      border-bottom: 0.5px solid rgba(198,164,94,0.35);
-      color: var(--gold-lt);
-      font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(0.84rem, 2.8vw, 0.96rem);
-      line-height: 2;
-      margin-bottom: 0.7rem;
-    }
-
-    .modal-names {
-      margin: 0.2rem 0 0.65rem;
-      direction: ltr;
-    }
-    .modal-groom {
+    .popup-kicker {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.95rem, 6.8vw, 2.7rem);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--white);
-      line-height: 1.15;
+      font-size: clamp(0.75rem, 2.4vw, 0.88rem);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      direction: ltr;
     }
-    .modal-wed-line {
-      display: inline-flex; align-items: center; gap: 0.65rem;
-      margin: 0.35rem 0;
+
+    .popup-guest {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(0.88rem, 2.9vw, 1rem);
+      color: var(--sage);
+      line-height: 1.95;
+      margin-bottom: 0.35rem;
+    }
+
+    .popup-names {
+      margin: 0.25rem 0 0.5rem;
+      direction: ltr;
+    }
+    .popup-groom {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 9vw, 3.4rem);
+      color: var(--ink);
+      line-height: 1.12;
+    }
+    .popup-amp {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 0.98rem;
-      color: var(--gold);
-      letter-spacing: 0.16em;
+      font-size: clamp(1.1rem, 3.5vw, 1.45rem);
+      color: var(--blush);
+      margin: 0.05rem 0;
     }
-    .modal-wed-line::before, .modal-wed-line::after {
-      content: ''; width: 28px; height: 0.5px;
-      background: rgba(198,164,94,0.6);
-    }
-    .modal-bride {
+    .popup-bride {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.1rem, 7.2vw, 2.85rem);
-      color: var(--gold-lt);
+      font-size: clamp(2.2rem, 8vw, 3rem);
+      color: var(--royal-teal);
       line-height: 1.1;
     }
 
-    .modal-desc {
+    .popup-duas-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 0.55rem;
+      direction: ltr;
+    }
+    .popup-urdu-note {
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(0.85rem, 2.8vw, 0.97rem);
-      color: rgba(249,246,240,0.8);
-      line-height: 2.2;
-      margin: 0.65rem auto 1.1rem;
-      max-width: 340px;
+      font-size: clamp(0.84rem, 2.8vw, 0.96rem);
+      color: var(--ink-soft);
+      line-height: 2;
+      margin-top: 0.15rem;
     }
 
-    .modal-meta {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(234,217,177,0.78);
-      margin-bottom: 1.35rem;
+    .gold-heart-seal {
+      width: 68px; height: 64px;
+      margin: 0.7rem auto 0.5rem;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(27,40,52,0.28));
+      animation: heartFloat 3.4s ease-in-out infinite;
+    }
+
+    .popup-date {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      margin-bottom: 1rem;
       direction: ltr;
     }
 
-    .modal-open-btn {
-      width: 100%; max-width: 280px;
-      padding: 0.82rem 1.5rem;
-      border: 1px solid rgba(255,250,235,0.45);
+    .open-card-btn {
+      width: 100%; max-width: 265px;
+      padding: 0.8rem 1.4rem;
+      border: 1px solid var(--gold);
       border-radius: 50px;
-      background: linear-gradient(115deg, #9C7934, #DFC281, #F3E5C2, #C6A45E, #9C7934);
-      background-size: 240% 100%;
-      color: var(--emerald-deep);
+      background: linear-gradient(135deg, var(--royal-teal), var(--slate-blue));
+      color: var(--gold-lt);
       cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.42);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: goldShimmer 4s linear infinite;
+      box-shadow: 0 10px 26px rgba(15,39,54,0.28);
+      transition: transform 0.25s, box-shadow 0.25s;
       display: inline-flex; flex-direction: column;
       align-items: center; justify-content: center;
       touch-action: manipulation;
     }
-    .modal-open-btn:hover, .modal-open-btn:active {
+    .open-card-btn:hover, .open-card-btn:active {
       transform: translateY(-2px);
-      box-shadow: 0 16px 38px rgba(198,164,94,0.32);
+      box-shadow: 0 14px 32px rgba(15,39,54,0.38);
     }
-    .modal-open-btn .btn-ur {
-      font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(0.98rem, 3.3vw, 1.08rem);
-      font-weight: 700; line-height: 1.85;
+    .open-card-btn .ur {
+      font-size: clamp(0.95rem, 3.2vw, 1.06rem);
+      font-weight: 700; line-height: 1.8;
     }
-    .modal-open-btn .btn-en {
+    .open-card-btn small {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.26em; text-transform: uppercase;
-      opacity: 0.82; direction: ltr; margin-top: -2px;
-    }
-
-    #sparkle-canvas {
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 9995;
+      font-size: 0.7rem; letter-spacing: 0.22em;
+      text-transform: uppercase; opacity: 0.9;
+      direction: ltr; margin-top: -2px;
     }
 
     /* ══════════════════════════════════════════
@@ -285,75 +275,56 @@
     #navbar {
       position: fixed; top: 0; left: 0; right: 0;
       z-index: 120;
-      background: rgba(14,31,24,0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
-      display: flex; align-items: center;
-      justify-content: space-between;
-      padding: 0.68rem clamp(1rem, 4vw, 2.75rem);
+      background: rgba(15, 39, 54, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200,157,60,0.35);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.65rem clamp(1rem, 4vw, 2.5rem);
       transform: translateY(-100%);
       transition: transform 0.4s ease;
     }
     #navbar.show { transform: translateY(0); }
 
     .nav-brand {
-      display: flex; align-items: center; gap: 0.7rem;
-      direction: ltr;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem; color: var(--gold-lt);
+      line-height: 1; direction: ltr;
     }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem; font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--gold-lt);
-    }
-    .nav-brand-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.78rem;
-      color: rgba(234,217,177,0.7);
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      border-left: 1px solid rgba(198,164,94,0.35);
-      padding-left: 0.7rem;
-    }
-
     #nav-toggle {
-      display: none; flex-direction: column;
-      gap: 5px; cursor: pointer;
-      padding: 6px; border: none; background: none;
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px; border: none; background: none;
       min-width: 40px; min-height: 40px;
       align-items: center; justify-content: center;
     }
     #nav-toggle span {
-      display: block; width: 22px; height: 1.6px;
+      display: block; width: 22px; height: 2px;
       background: var(--gold-lt); border-radius: 2px;
       transition: transform 0.3s, opacity 0.3s;
     }
-    #nav-toggle.open span:nth-child(1) { transform: translateY(6.6px) rotate(45deg); }
+    #nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     #nav-toggle.open span:nth-child(2) { opacity: 0; }
-    #nav-toggle.open span:nth-child(3) { transform: translateY(-6.6px) rotate(-45deg); }
+    #nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    .nav-links { display: flex; gap: 1.9rem; list-style: none; direction: rtl; }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; direction: rtl; }
     .nav-links a {
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: 0.92rem; color: rgba(249,246,240,0.88);
-      transition: color 0.25s; white-space: nowrap; line-height: 1.85;
+      font-size: 0.92rem; color: var(--white);
+      text-decoration: none; line-height: 1.85;
+      transition: color 0.25s; white-space: nowrap;
     }
     .nav-links a:hover { color: var(--gold-lt); }
 
     @media (max-width: 640px) {
-      .nav-brand-sub { display: none; }
       #nav-toggle { display: flex; }
       .nav-links {
         position: fixed; top: 0; right: -100%;
-        width: 72vw; max-width: 280px; height: 100vh;
-        background: linear-gradient(180deg, var(--emerald), var(--emerald-deep));
-        flex-direction: column;
-        justify-content: center; align-items: flex-end;
-        padding: 2rem 1.75rem; gap: 1.8rem;
-        transition: right 0.35s cubic-bezier(.22,1,.36,1);
-        border-left: 1px solid var(--line);
-        box-shadow: -15px 0 40px rgba(0,0,0,0.45);
+        width: 72vw; max-width: 270px; height: 100vh;
+        background: linear-gradient(180deg, var(--royal-teal), var(--navy-deep));
+        flex-direction: column; justify-content: center; align-items: flex-end;
+        padding: 2rem 1.75rem; gap: 1.7rem;
+        transition: right 0.35s ease;
+        border-left: 1px solid rgba(200,157,60,0.35);
         z-index: 115;
       }
       .nav-links.open { right: 0; }
@@ -361,494 +332,462 @@
     }
 
     /* ══════════════════════════════════════════
-       FLOATING CONTROLS
+       FLOATING CONTROLS + TOAST
     ══════════════════════════════════════════ */
     .floating-controls {
-      position: fixed;
-      bottom: 1.25rem; left: 1.25rem;
-      display: flex; flex-direction: column;
-      gap: 0.65rem; z-index: 200;
+      position: fixed; bottom: 1.25rem; left: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.6rem; z-index: 200;
     }
     .float-btn {
       width: 46px; height: 46px;
-      background: rgba(14,31,24,0.92);
-      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--royal-teal), var(--slate-blue));
+      border: 1.5px solid var(--gold-lt);
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; color: var(--gold-lt);
-      box-shadow: 0 8px 24px rgba(8,18,14,0.3);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 22px rgba(9,25,36,0.35);
       transition: transform 0.25s;
     }
     .float-btn svg { width: 19px; height: 19px; }
-    .float-btn:hover, .float-btn:active { transform: scale(1.08); }
+    .float-btn:hover { transform: scale(1.08); }
     .float-btn.playing { animation: pulseRing 1.6s ease-in-out infinite; }
 
     .music-wave { display: flex; gap: 2.5px; align-items: center; height: 15px; }
     .music-wave span {
-      display: block; width: 2.2px;
-      background: var(--gold-lt); border-radius: 3px;
-      animation: waveBar 1s ease-in-out infinite;
+      display: block; width: 2.5px; background: var(--gold-lt);
+      border-radius: 3px; animation: waveBar 1s ease-in-out infinite;
     }
     .music-wave span:nth-child(2) { animation-delay: 0.12s; }
     .music-wave span:nth-child(3) { animation-delay: 0.24s; }
     .music-wave span:nth-child(4) { animation-delay: 0.36s; }
     .music-wave.paused span { animation-play-state: paused; height: 5px !important; }
 
-    /* ══════════════════════════════════════════
-       TOAST
-    ══════════════════════════════════════════ */
     #toast {
       position: fixed; bottom: 1.5rem; right: 50%;
       transform: translateX(50%) translateY(90px);
-      background: var(--emerald-deep);
-      color: var(--gold-lt);
+      background: var(--navy-deep); color: var(--gold-lt);
       border: 1px solid var(--gold);
       padding: 0.7rem 1.45rem; border-radius: 50px;
       font-family: 'Noto Nastaliq Urdu', serif;
       font-size: 0.92rem; line-height: 1.85;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.4);
       z-index: 10005; opacity: 0; pointer-events: none;
       transition: transform 0.35s ease, opacity 0.35s ease;
       max-width: 90vw; text-align: center;
     }
     #toast.show { opacity: 1; transform: translateX(50%) translateY(0); }
 
-    /* ══════════════════════════════════════════
-       SHARED SECTION HEADINGS & REVEAL
-    ══════════════════════════════════════════ */
-    .section-head {
-      text-align: center;
-      margin-bottom: clamp(1.75rem, 5vw, 2.85rem);
+    #sparkle-canvas {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9995;
     }
-    .section-eyebrow {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold-dk);
-      margin-bottom: 0.35rem;
-      direction: ltr;
-    }
-    .section-head h2 {
-      font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(1.45rem, 5vw, 2.3rem);
-      color: var(--emerald);
-      line-height: 1.85;
-    }
-    .section-head.light .section-eyebrow { color: var(--gold); }
-    .section-head.light h2 { color: var(--gold-lt); }
 
     .reveal {
-      opacity: 0; transform: translateY(26px);
-      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ══════════════════════════════════════════
-       1. EDITORIAL COUTURE HERO
+       MAIN CONTAINER WRAPPER
     ══════════════════════════════════════════ */
-    #hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex; align-items: center; justify-content: center;
-      padding: clamp(1.5rem, 5vw, 3.5rem) clamp(0.9rem, 4vw, 2rem);
-      background:
-        radial-gradient(ellipse at 18% 15%, rgba(198,164,94,0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 85% 85%, rgba(14,31,24,0.06) 0%, transparent 50%),
-        var(--silk);
+    .page-shell {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 3rem) clamp(0.85rem, 3.5vw, 1.5rem) 3rem;
+      display: flex; flex-direction: column;
+      gap: clamp(1.75rem, 4.5vw, 2.75rem);
     }
 
-    .editorial-suite {
+    /* ══════════════════════════════════════════
+       1. HERO — REAL BOTANICAL PRINTED CARD
+    ══════════════════════════════════════════ */
+    .hero-card {
       position: relative;
-      width: min(860px, 100%);
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: clamp(1.5rem, 4.5vw, 3rem) clamp(1.2rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.25rem);
+      border-radius: 12px;
+      padding: clamp(0.95rem, 3vw, 1.5rem);
+      box-shadow: var(--shadow-card);
+    }
+    .hero-arch {
+      position: relative;
+      border: 1.8px solid var(--ink);
+      border-radius: 280px 280px 4px 4px;
+      padding: clamp(3.8rem, 9.5vw, 4.8rem) clamp(1.25rem, 5vw, 3rem) clamp(2.6rem, 6vw, 3.4rem);
       text-align: center;
-      box-shadow: var(--shadow-md);
+      overflow: hidden;
     }
-    .editorial-suite::before {
-      content: '';
-      position: absolute; inset: 12px;
-      border: 0.5px solid rgba(198,164,94,0.34);
-      border-radius: 16px;
-      pointer-events: none;
+    .hero-floral-tr {
+      position: absolute; top: -18px; right: -18px;
+      width: clamp(135px, 31vw, 240px);
+      height: clamp(135px, 31vw, 240px);
+      pointer-events: none; z-index: 1;
     }
+    .hero-floral-bl {
+      position: absolute; bottom: -18px; left: -18px;
+      width: clamp(125px, 28vw, 220px);
+      height: clamp(125px, 28vw, 220px);
+      transform: rotate(180deg);
+      pointer-events: none; z-index: 1;
+    }
+    .hero-inner { position: relative; z-index: 2; }
 
-    /* Editorial Top Metadata Strip */
-    .suite-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 0.75rem;
-      padding-bottom: 1rem;
-      margin-bottom: clamp(1.4rem, 4vw, 2.25rem);
-      border-bottom: 0.5px solid var(--line);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(0.72rem, 2.2vw, 0.85rem);
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold-dk);
-      direction: ltr;
-    }
-    .suite-topbar .ar-center {
+    .hero-bismillah {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.15rem, 3.8vw, 1.55rem);
-      letter-spacing: normal;
-      text-transform: none;
-      color: var(--emerald);
+      font-size: clamp(1.45rem, 4.8vw, 2.3rem);
+      color: var(--royal-teal);
+      line-height: 1.85;
+      margin-bottom: 0.4rem;
     }
-    @media (max-width: 580px) {
-      .suite-topbar { flex-direction: column; gap: 0.35rem; }
-    }
-
-    .hero-guest-banner {
-      display: inline-block;
+    .hero-family-line {
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(0.88rem, 2.9vw, 1.04rem);
-      color: var(--emerald);
-      background: var(--stone);
-      border: 0.5px solid var(--line);
-      padding: 0.25rem 1.35rem;
-      border-radius: 50px;
-      margin-bottom: 0.9rem;
+      font-size: clamp(0.92rem, 3vw, 1.08rem);
+      color: var(--sage);
       line-height: 2;
+      margin-bottom: 0.4rem;
     }
-
-    .hero-invite {
-      font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(0.95rem, 3.2vw, 1.15rem);
-      color: var(--ink-mid);
-      line-height: 2.3;
-      max-width: 520px;
-      margin: 0 auto 1.4rem;
-    }
-
-    /* Sculptural Names Lockup */
-    .names-sculpture {
-      margin: clamp(1rem, 3vw, 1.75rem) auto;
-      padding: clamp(1.2rem, 3.5vw, 1.85rem) 0;
-      border-top: 0.5px solid var(--line);
-      border-bottom: 0.5px solid var(--line);
-      max-width: 620px;
-    }
-    .name-groom {
+    .hero-ceremony-tag {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 7.8vw, 4.1rem);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--emerald);
-      line-height: 1.12;
+      font-size: clamp(0.8rem, 2.4vw, 0.96rem);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.7rem;
       direction: ltr;
     }
-    .name-wed-divider {
-      display: flex; align-items: center; justify-content: center;
-      gap: 1rem; margin: 0.65rem auto;
-      direction: ltr;
+    .hero-invite-prose {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(0.92rem, 3vw, 1.1rem);
+      color: var(--ink-soft);
+      line-height: 2.25;
+      max-width: 480px;
+      margin: 0 auto 0.85rem;
     }
-    .name-wed-divider::before, .name-wed-divider::after {
-      content: ''; width: 48px; height: 0.5px;
-      background: var(--gold);
+
+    .hero-names { margin: 0.5rem 0 0.75rem; direction: ltr; }
+    .hero-groom {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.85rem, 10vw, 4.7rem);
+      color: var(--ink); line-height: 1.1;
     }
-    .name-wed-divider span {
+    .hero-amp {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(0.95rem, 2.8vw, 1.15rem);
-      letter-spacing: 0.16em;
-      color: var(--gold-dk);
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      color: var(--blush);
+      margin: 0.1rem 0;
     }
-    .name-bride {
+    .hero-bride {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.65rem, 9vw, 4.6rem);
-      color: var(--gold-dk);
-      line-height: 1.1;
-      direction: ltr;
+      font-size: clamp(2.45rem, 8.8vw, 4.1rem);
+      color: var(--royal-teal); line-height: 1.1;
     }
-    .name-urdu-sub {
+    .hero-urdu-pair {
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(1.06rem, 3.4vw, 1.45rem);
-      color: var(--emerald-soft);
-      margin-top: 0.55rem;
-      line-height: 2;
+      font-size: clamp(1.02rem, 3.3vw, 1.35rem);
+      color: var(--slate-blue);
+      margin-top: 0.35rem; line-height: 1.95;
     }
 
-    .hero-event-meta {
-      display: inline-flex; flex-wrap: wrap;
-      align-items: center; justify-content: center;
-      gap: 0.65rem 1.25rem;
-      margin: 1.4rem auto 0;
-      padding: 0.78rem clamp(1.2rem, 4vw, 2.2rem);
-      background: var(--emerald);
-      color: var(--gold-lt);
-      border-radius: 50px;
+    .hero-duas-line {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(0.84rem, 2.7vw, 1.02rem);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      font-size: 0.86rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--ink-soft);
+      margin-top: 0.8rem; direction: ltr;
+    }
+
+    .hero-heart-seal {
+      width: 78px; height: 74px;
+      margin: 0.85rem auto 0.65rem;
+      display: block;
+      filter: drop-shadow(0 10px 18px rgba(27,40,52,0.26));
+    }
+
+    .hero-date-line {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.95rem, 3vw, 1.15rem);
+      letter-spacing: 0.16em;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
       direction: ltr;
-      box-shadow: 0 12px 30px rgba(14,31,24,0.2);
     }
 
     .hero-actions {
       display: flex; flex-wrap: wrap;
-      justify-content: center; gap: 0.8rem;
-      margin-top: 1.35rem;
+      justify-content: center; gap: 0.75rem;
     }
-    .btn-editorial {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 0.55rem;
-      padding: 0.62rem 1.35rem;
+    .stationery-btn {
+      padding: 0.55rem 1.35rem;
       border-radius: 50px;
-      border: 1px solid var(--line);
-      background: var(--silk);
-      color: var(--emerald);
+      border: 1px solid var(--slate-blue);
+      background: linear-gradient(135deg, var(--sky-soft), #FFFFFF);
+      color: var(--royal-teal);
       font-family: 'Noto Nastaliq Urdu', serif;
       font-size: clamp(0.84rem, 2.7vw, 0.94rem);
-      line-height: 1.85;
-      cursor: pointer;
-      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+      font-weight: 700; line-height: 1.85;
+      cursor: pointer; transition: transform 0.2s, background 0.2s, color 0.2s;
       touch-action: manipulation;
     }
-    .btn-editorial svg { width: 15px; height: 15px; color: var(--gold-dk); flex-shrink: 0; }
-    .btn-editorial:hover {
-      background: var(--stone);
-      border-color: var(--gold);
+    .stationery-btn:hover {
+      background: var(--royal-teal); color: var(--gold-lt);
       transform: translateY(-2px);
     }
 
-    /* ══════════════════════════════════════════
-       2. MINIMALIST DARK EMERALD COUNTDOWN
-    ══════════════════════════════════════════ */
-    #countdown {
-      background: linear-gradient(155deg, var(--emerald-deep) 0%, var(--emerald) 55%, var(--emerald-soft) 100%);
-      padding: clamp(3rem, 7vw, 4.8rem) clamp(1rem, 4vw, 2rem);
-      position: relative; overflow: hidden;
+    @media (max-width: 520px) {
+      .hero-arch { border-radius: 175px 175px 4px 4px; }
     }
-    .countdown-rail {
+
+    /* ══════════════════════════════════════════
+       2. COLORFUL COUNTDOWN BANNER
+    ══════════════════════════════════════════ */
+    .countdown-card {
+      position: relative;
+      border-radius: 14px;
+      padding: clamp(1.75rem, 5vw, 2.75rem) clamp(1rem, 4vw, 2rem);
+      background:
+        radial-gradient(circle at 15% 25%, rgba(206,120,114,0.26), transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(76,132,166,0.3), transparent 50%),
+        linear-gradient(135deg, #173B4E 0%, #245368 50%, #294E44 100%);
+      border: 1.5px solid rgba(200,157,60,0.55);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      overflow: hidden;
+    }
+    .countdown-title {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(1.25rem, 4.2vw, 1.85rem);
+      color: var(--gold-lt);
+      line-height: 1.9;
+      margin-bottom: 1.35rem;
+    }
+    .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      max-width: 760px; margin: 0 auto;
-      border-top: 0.5px solid rgba(198,164,94,0.34);
-      border-bottom: 0.5px solid rgba(198,164,94,0.34);
+      gap: clamp(0.65rem, 2.5vw, 1.25rem);
+      max-width: 660px; margin: 0 auto;
     }
-    .countdown-cell {
-      padding: clamp(1.2rem, 3.5vw, 2rem) 0.5rem;
-      text-align: center;
-      position: relative;
+    @media (max-width: 400px) {
+      .countdown-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .countdown-cell + .countdown-cell::before {
-      content: '';
-      position: absolute; top: 20%; bottom: 20%; right: 0;
-      width: 0.5px;
-      background: rgba(198,164,94,0.28);
-    }
-    @media (max-width: 420px) {
-      .countdown-rail { grid-template-columns: repeat(2, 1fr); }
-      .countdown-cell:nth-child(3)::before { display: none; }
-      .countdown-cell:nth-child(1),
-      .countdown-cell:nth-child(2) {
-        border-bottom: 0.5px solid rgba(198,164,94,0.25);
-      }
+    .countdown-box {
+      background: rgba(250, 246, 238, 0.1);
+      border: 1px solid rgba(245, 223, 157, 0.35);
+      border-radius: 12px;
+      padding: clamp(0.95rem, 3vw, 1.45rem) 0.4rem;
+      backdrop-filter: blur(8px);
     }
     .countdown-number {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.1rem, 6.5vw, 3.8rem);
-      font-weight: 400;
+      font-size: clamp(2rem, 6.5vw, 3.3rem);
+      font-weight: 700;
       color: var(--white);
       display: block; line-height: 1;
     }
     .countdown-label {
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(0.78rem, 2.4vw, 0.96rem);
+      font-size: clamp(0.78rem, 2.5vw, 0.96rem);
       color: var(--gold-lt);
-      display: block; margin-top: 0.5rem; line-height: 1.8;
+      display: block; margin-top: 0.45rem;
+      line-height: 1.8;
     }
 
     /* ══════════════════════════════════════════
-       3. EDITORIAL PROPHETIC BLESSING
+       3. SUNNAH BLESSING CARD (BLUSH PAPER)
     ══════════════════════════════════════════ */
-    #blessing {
-      background: var(--stone);
-      padding: clamp(2.75rem, 6vw, 4.25rem) clamp(1rem, 4vw, 2rem);
-      border-bottom: 0.5px solid var(--line);
+    .blessing-card {
+      position: relative;
+      background-color: var(--blush-soft);
+      background-image: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.65), transparent 60%);
+      border: 1.2px solid rgba(206, 120, 114, 0.45);
+      border-radius: 14px;
+      padding: clamp(1.6rem, 4.5vw, 2.5rem) clamp(1.2rem, 4vw, 2.4rem);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
     }
-    .blessing-inner {
-      max-width: 720px; margin: 0 auto; text-align: center;
+    .blessing-card::before {
+      content: ''; position: absolute; inset: 8px;
+      border: 1px solid rgba(206, 120, 114, 0.25);
+      border-radius: 9px; pointer-events: none;
     }
     .blessing-arabic {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.38rem, 4.2vw, 2rem);
-      color: var(--emerald);
+      font-size: clamp(1.32rem, 4.2vw, 1.9rem);
+      color: #6B2A2B;
       line-height: 2;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
     .blessing-urdu {
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(0.94rem, 3vw, 1.12rem);
-      color: var(--ink-mid);
+      font-size: clamp(0.92rem, 3vw, 1.1rem);
+      color: #4D2E2E;
       line-height: 2.15;
-    }
-    .blessing-ref {
-      display: block; margin-top: 0.6rem;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic; font-size: 0.9rem;
-      letter-spacing: 0.12em; color: var(--gold-dk);
-      direction: ltr;
     }
 
     /* ══════════════════════════════════════════
-       4. ARCHITECTURAL DETAILS BENTO GRID
+       4. COLORFUL PRINTED DETAIL INSERT CARDS
     ══════════════════════════════════════════ */
-    #details {
-      padding: clamp(3.5rem, 8vw, 5.75rem) clamp(1rem, 4vw, 2rem);
-      background: var(--silk);
+    .details-heading {
+      text-align: center;
+      color: var(--gold-lt);
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(1.45rem, 4.8vw, 2.2rem);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
     }
+
     .details-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: clamp(1rem, 2.8vw, 1.65rem);
-      max-width: 860px; margin: 0 auto;
+      gap: clamp(1rem, 3vw, 1.5rem);
     }
     @media (max-width: 620px) {
       .details-grid { grid-template-columns: 1fr; }
     }
 
-    .detail-card {
-      background: var(--card);
-      border: 1px solid var(--line-dark);
-      border-top: 2px solid var(--gold);
-      border-radius: var(--radius);
-      padding: clamp(1.5rem, 4vw, 2.2rem) clamp(1.25rem, 3.5vw, 1.9rem);
-      box-shadow: var(--shadow-sm);
+    .insert-card {
+      position: relative;
+      border-radius: 14px;
+      padding: clamp(1.5rem, 4vw, 2.15rem) clamp(1.2rem, 3.5vw, 1.75rem);
       text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: transform 0.25s ease;
     }
-    .detail-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
+    .insert-card:hover { transform: translateY(-4px); }
+    .insert-card::before {
+      content: ''; position: absolute; inset: 8px;
+      border-radius: 9px; pointer-events: none;
     }
-    .detail-meta-row {
-      display: flex; align-items: center; justify-content: center;
-      gap: 0.55rem;
-      margin-bottom: 0.85rem;
-      color: var(--gold-dk);
-      direction: ltr;
+    .insert-sprig {
+      position: absolute; top: -10px; right: -10px;
+      width: 92px; height: 92px; opacity: 0.85; pointer-events: none;
     }
-    .detail-meta-row svg { width: 18px; height: 18px; }
-    .detail-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.24em; text-transform: uppercase;
+
+    /* 4 Harmonious Tinted Paper Stocks */
+    .stock-sky {
+      background: linear-gradient(155deg, #F3F8FB 0%, #E3EEF5 100%);
+      border: 1.2px solid rgba(76, 132, 166, 0.45);
     }
-    .detail-card h3 {
+    .stock-sky::before { border: 1px solid rgba(76, 132, 166, 0.24); }
+
+    .stock-sage {
+      background: linear-gradient(155deg, #F3F8F4 0%, #E2EFE6 100%);
+      border: 1.2px solid rgba(71, 110, 93, 0.45);
+    }
+    .stock-sage::before { border: 1px solid rgba(71, 110, 93, 0.24); }
+
+    .stock-blush {
+      background: linear-gradient(155deg, #FDF5F4 0%, #F7E5E2 100%);
+      border: 1.2px solid rgba(206, 120, 114, 0.45);
+    }
+    .stock-blush::before { border: 1px solid rgba(206, 120, 114, 0.24); }
+
+    .stock-gold {
+      background: linear-gradient(155deg, #FDF9EE 0%, #F5EAD0 100%);
+      border: 1.2px solid rgba(200, 157, 60, 0.5);
+    }
+    .stock-gold::before { border: 1px solid rgba(200, 157, 60, 0.26); }
+
+    .insert-card h3 {
+      position: relative; z-index: 2;
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(1.05rem, 3.2vw, 1.25rem);
-      color: var(--emerald);
+      font-size: clamp(1.12rem, 3.4vw, 1.32rem);
+      color: var(--royal-teal);
       margin-bottom: 0.45rem;
       line-height: 1.85;
     }
-    .detail-card p {
+    .insert-card p {
+      position: relative; z-index: 2;
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: clamp(0.9rem, 2.8vw, 1.02rem);
-      color: var(--ink-mid);
+      font-size: clamp(0.92rem, 2.9vw, 1.04rem);
+      color: var(--ink);
       line-height: 2.05;
     }
-    .detail-en {
+    .insert-sub {
       display: block; margin-top: 0.35rem;
       font-family: 'Cormorant Garamond', serif;
-      font-style: italic; font-size: 0.96rem;
-      color: var(--gold-dk); direction: ltr;
+      font-style: italic; font-size: 0.98rem;
+      color: var(--ink-soft); direction: ltr;
     }
-    .detail-action {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      margin-top: 0.9rem;
-      padding: 0.42rem 1.2rem;
+    .insert-btn {
+      position: relative; z-index: 2;
+      display: inline-block; margin-top: 0.85rem;
+      padding: 0.42rem 1.25rem;
       border-radius: 50px;
-      border: 1px solid var(--line);
-      background: var(--silk);
-      color: var(--emerald);
+      border: 1px solid var(--slate-blue);
+      background: var(--white);
+      color: var(--royal-teal);
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: 0.85rem; line-height: 1.85;
-      cursor: pointer; transition: background 0.25s, border-color 0.25s;
+      font-size: 0.85rem; font-weight: 700;
+      line-height: 1.85; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
     }
-    .detail-action svg { width: 14px; height: 14px; color: var(--gold-dk); }
-    .detail-action:hover { background: var(--stone); border-color: var(--gold); }
+    .insert-btn:hover { background: var(--royal-teal); color: var(--gold-lt); }
 
-    .hosts-signature {
-      max-width: 860px; margin: 1.75rem auto 0;
-      background: var(--emerald);
-      color: var(--gold-lt);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.45rem clamp(1.2rem, 4vw, 2rem);
+    /* Hosts Ribbon */
+    .hosts-card {
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, rgba(200,157,60,0.18), rgba(206,120,114,0.16), rgba(76,132,166,0.2));
+      border: 1.2px solid rgba(245, 223, 157, 0.5);
+      border-radius: 14px;
+      padding: 1.35rem 1.25rem;
       text-align: center;
-      box-shadow: var(--shadow-sm);
+      color: var(--white);
+      backdrop-filter: blur(8px);
     }
-    .hosts-signature .ur {
-      font-size: clamp(0.98rem, 3.2vw, 1.18rem);
-      line-height: 2.15;
+    .hosts-card .ur {
+      font-size: clamp(1rem, 3.3vw, 1.2rem);
+      color: var(--gold-lt);
+      line-height: 2.1;
     }
-    .hosts-signature small {
-      display: block; margin-top: 0.25rem;
+    .hosts-card small {
+      display: block; margin-top: 0.2rem;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic; font-size: 0.96rem;
-      color: rgba(234,217,177,0.75);
-      direction: ltr;
+      color: rgba(255,255,255,0.85); direction: ltr;
     }
 
     /* ══════════════════════════════════════════
        5. FOOTER
     ══════════════════════════════════════════ */
     #footer {
-      background: var(--emerald-deep);
-      padding: clamp(2.75rem, 7vw, 4.25rem) clamp(1rem, 4vw, 2rem);
+      background: rgba(10, 26, 36, 0.85);
+      border-top: 1px solid rgba(200,157,60,0.35);
+      padding: clamp(2.5rem, 7vw, 3.75rem) clamp(1rem, 4vw, 2rem);
       text-align: center;
-      border-top: 1px solid var(--line);
-    }
-    .footer-rule {
-      width: 64px; height: 1px;
-      background: var(--gold); margin: 0 auto 1.4rem;
-      opacity: 0.7;
     }
     .footer-dua {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.25rem, 4.2vw, 1.9rem);
+      font-size: clamp(1.25rem, 4.2vw, 1.88rem);
       color: var(--gold-lt);
-      line-height: 2.2; margin-bottom: 0.9rem;
+      line-height: 2.2; margin-bottom: 0.85rem;
     }
     .footer-quote {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(0.88rem, 2.5vw, 1.05rem);
-      color: rgba(249,246,240,0.62);
+      color: rgba(255,255,255,0.75);
       font-style: italic;
-      max-width: 520px; margin: 0 auto 1.4rem;
+      max-width: 520px; margin: 0 auto 1.2rem;
       direction: ltr;
     }
     .footer-made {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.22em;
+      font-size: 0.85rem; letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(198,164,94,0.68);
-      direction: ltr;
+      color: var(--gold); direction: ltr;
     }
 
-    /* ══════════════════════════════════════════
-       KEYFRAMES
-    ══════════════════════════════════════════ */
-    @keyframes cardReveal {
-      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    @keyframes cardLiftIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes goldShimmer {
-      0%   { background-position: 0% 50%; }
-      100% { background-position: 240% 50%; }
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-3px) scale(1.03); }
     }
     @keyframes pulseRing {
-      0%   { box-shadow: 0 0 0 0 rgba(198,164,94,0.45); }
-      70%  { box-shadow: 0 0 0 10px rgba(198,164,94,0); }
-      100% { box-shadow: 0 0 0 0 rgba(198,164,94,0); }
+      0%   { box-shadow: 0 0 0 0 rgba(245,223,157,0.5); }
+      70%  { box-shadow: 0 0 0 10px rgba(245,223,157,0); }
+      100% { box-shadow: 0 0 0 0 rgba(245,223,157,0); }
     }
     @keyframes waveBar {
       0%, 100% { height: 5px; }
@@ -858,58 +797,166 @@
 </head>
 <body class="modal-open">
 
+<!-- REUSABLE BOTANICAL WATERCOLOR ART & GOLD FOIL HEART -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+  <defs>
+    <!-- Watercolor Rose & Peony Gradients -->
+    <radialGradient id="petBlueDark" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#14324D"/>
+      <stop offset="55%" stop-color="#285880"/>
+      <stop offset="100%" stop-color="#6998BC" stop-opacity="0.9"/>
+    </radialGradient>
+    <radialGradient id="petBlueLight" cx="40%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#3E75A1"/>
+      <stop offset="65%" stop-color="#7BA7C9"/>
+      <stop offset="100%" stop-color="#D7E6F2" stop-opacity="0.92"/>
+    </radialGradient>
+    <radialGradient id="petBlush" cx="40%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#B85654"/>
+      <stop offset="55%" stop-color="#DE8F89"/>
+      <stop offset="100%" stop-color="#F7DAD6" stop-opacity="0.95"/>
+    </radialGradient>
+    <linearGradient id="leafSage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D4F40"/>
+      <stop offset="55%" stop-color="#537A68"/>
+      <stop offset="100%" stop-color="#8BB09C"/>
+    </linearGradient>
+    <linearGradient id="leafTeal" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D3E4E"/>
+      <stop offset="60%" stop-color="#3E6B7E"/>
+      <stop offset="100%" stop-color="#83ACBD"/>
+    </linearGradient>
+    <!-- Realistic 3D Crinkled Metallic Gold-Foil Heart -->
+    <linearGradient id="foilBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2BA"/>
+      <stop offset="28%" stop-color="#E2B94D"/>
+      <stop offset="58%" stop-color="#A87B1E"/>
+      <stop offset="82%" stop-color="#F5DC89"/>
+      <stop offset="100%" stop-color="#7B550D"/>
+    </linearGradient>
+    <linearGradient id="foilFacetA" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFBE0" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#D1A133" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#694608" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main Floral Corner Bouquet -->
+  <symbol id="floral-bouquet" viewBox="0 0 240 240">
+    <!-- Soft watercolor bleed leaves -->
+    <path d="M120 55 C140 15, 190 12, 205 42 C180 65, 145 75, 120 55Z" fill="url(#leafTeal)" opacity="0.85"/>
+    <path d="M165 88 C205 70, 232 95, 222 132 C192 130, 168 112, 165 88Z" fill="url(#leafSage)" opacity="0.88"/>
+    <path d="M72 32 C95 4, 138 6, 145 36 C118 48, 88 48, 72 32Z" fill="url(#leafSage)" opacity="0.82"/>
+    <path d="M180 135 C218 138, 234 172, 214 198 C186 184, 174 158, 180 135Z" fill="url(#leafTeal)" opacity="0.8"/>
+    <path d="M35 16 C55 2, 85 10, 82 32 C62 36, 44 28, 35 16Z" fill="url(#leafTeal)" opacity="0.72"/>
+    <!-- Delicate eucalyptus sprig -->
+    <path d="M90 14 Q145 70 210 155" stroke="#3F6655" stroke-width="1.4" fill="none" opacity="0.65"/>
+    <ellipse cx="105" cy="24" rx="10" ry="6" transform="rotate(-25 105 24)" fill="url(#leafSage)" opacity="0.75"/>
+    <ellipse cx="195" cy="148" rx="11" ry="6" transform="rotate(35 195 148)" fill="url(#leafSage)" opacity="0.78"/>
+    <!-- Large Indigo Watercolor Peony -->
+    <g transform="translate(148, 68)">
+      <ellipse cx="-24" cy="-12" rx="26" ry="20" transform="rotate(-20 -24 -12)" fill="url(#petBlueLight)"/>
+      <ellipse cx="22" cy="-16" rx="25" ry="19" transform="rotate(24 22 -16)" fill="url(#petBlueLight)"/>
+      <ellipse cx="-16" cy="20" rx="27" ry="20" transform="rotate(18 -16 20)" fill="url(#petBlueDark)"/>
+      <ellipse cx="22" cy="18" rx="26" ry="21" transform="rotate(-15 22 18)" fill="url(#petBlueDark)"/>
+      <ellipse cx="2" cy="-24" rx="22" ry="17" fill="url(#petBlueLight)"/>
+      <circle cx="0" cy="0" r="19" fill="url(#petBlueDark)"/>
+      <path d="M-12 -4 C-6 -14, 10 -12, 12 -2 C14 8, -2 14, -10 6 Z" fill="#102940" opacity="0.85"/>
+      <circle cx="0" cy="0" r="4.5" fill="#E8C76A"/>
+      <circle cx="-6" cy="3" r="1.8" fill="#F5DF9D"/>
+      <circle cx="5" cy="-4" r="1.8" fill="#F5DF9D"/>
+    </g>
+    <!-- Blush Rose Cluster Accent -->
+    <g transform="translate(95, 42)">
+      <ellipse cx="-14" cy="-6" rx="18" ry="13" fill="url(#petBlush)"/>
+      <ellipse cx="14" cy="-4" rx="17" ry="13" fill="url(#petBlush)"/>
+      <ellipse cx="0" cy="12" rx="18" ry="14" fill="url(#petBlush)"/>
+      <circle cx="0" cy="1" r="11" fill="#A94A48" opacity="0.85"/>
+      <circle cx="0" cy="1" r="3.5" fill="#F6DF9B"/>
+    </g>
+    <!-- Lower Secondary Slate-Blue Blossom -->
+    <g transform="translate(182, 125)">
+      <ellipse cx="-14" cy="-8" rx="18" ry="14" fill="url(#petBlueLight)"/>
+      <ellipse cx="14" cy="-6" rx="17" ry="14" fill="url(#petBlueLight)"/>
+      <ellipse cx="0" cy="13" rx="18" ry="14" fill="url(#petBlueDark)"/>
+      <circle cx="0" cy="1" r="10" fill="#194258" opacity="0.9"/>
+      <circle cx="0" cy="1" r="3.2" fill="#E8C76A"/>
+    </g>
+    <!-- Gold Berry Accents -->
+    <circle cx="65" cy="48" r="3.5" fill="#D5AB47"/>
+    <circle cx="56" cy="56" r="2.6" fill="#B58927"/>
+    <circle cx="176" cy="164" r="3.2" fill="#D5AB47"/>
+    <circle cx="184" cy="173" r="2.4" fill="#B58927"/>
+  </symbol>
+
+  <!-- Subtle Corner Floral Sprig for Insert Cards -->
+  <symbol id="floral-sprig" viewBox="0 0 120 120">
+    <path d="M55 24 C74 6, 102 10, 108 32 C92 44, 68 42, 55 24Z" fill="url(#leafSage)" opacity="0.72"/>
+    <path d="M76 52 C100 48, 114 66, 104 86 C86 80, 74 66, 76 52Z" fill="url(#leafTeal)" opacity="0.68"/>
+    <g transform="translate(76, 36)">
+      <circle cx="-8" cy="-4" r="11" fill="url(#petBlueLight)" opacity="0.88"/>
+      <circle cx="8" cy="4" r="10" fill="url(#petBlush)" opacity="0.88"/>
+      <circle cx="0" cy="0" r="5" fill="#1D4463"/>
+      <circle cx="0" cy="0" r="2" fill="#F0D075"/>
+    </g>
+  </symbol>
+
+  <!-- 3D Faceted Gold-Foil Heart -->
+  <symbol id="gold-heart" viewBox="0 0 100 94">
+    <path d="M50 88 C45 84, 8 56, 8 29 C8 13, 21 4, 34 4 C42 4, 47 9, 50 15 C53 9, 58 4, 66 4 C79 4, 92 13, 92 29 C92 56, 55 84, 50 88 Z" fill="url(#foilBase)"/>
+    <!-- Crinkled metallic facets -->
+    <polygon points="50,15 30,22 22,42 50,48" fill="url(#foilFacetA)" opacity="0.7"/>
+    <polygon points="50,15 72,24 62,48 50,48" fill="#FFF7CE" opacity="0.48"/>
+    <polygon points="22,42 50,48 50,86" fill="#7D560B" opacity="0.32"/>
+    <polygon points="62,48 86,38 50,86" fill="#E8BE54" opacity="0.45"/>
+    <path d="M24 14 C32 9, 41 12, 46 20" stroke="#FFFBE4" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+    <path d="M50 88 C45 84, 8 56, 8 29 C8 13, 21 4, 34 4 C42 4, 47 9, 50 15 C53 9, 58 4, 66 4 C79 4, 92 13, 92 29 C92 56, 55 84, 50 88 Z" stroke="#8C6414" stroke-width="1" fill="none"/>
+  </symbol>
+</svg>
+
 <div id="progress-bar"></div>
 <canvas id="sparkle-canvas"></canvas>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- ═══════════════ SPLIT-CURTAIN GLASS OPENING POPUP ═══════════════ -->
+<!-- ═══════════════ OPENING POPUP CARD ═══════════════ -->
 <div id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="curtain curtain-left" aria-hidden="true"></div>
-  <div class="curtain curtain-right" aria-hidden="true"></div>
-  <div class="modal-aura" aria-hidden="true"></div>
+  <div class="popup-card-wrap cotton-paper">
+    <div class="popup-arch-frame">
+      <button class="modal-close" id="modal-close-btn" aria-label="بند کریں">✕</button>
 
-  <div class="modal-atelier">
-    <button class="modal-close" id="modal-close-btn" aria-label="بند کریں">✕</button>
+      <svg class="floral-tr" aria-hidden="true"><use href="#floral-bouquet"/></svg>
+      <svg class="floral-bl" aria-hidden="true"><use href="#floral-bouquet"/></svg>
 
-    <div class="modal-top-label">Save The Date · Nikah Invitation</div>
-    <div class="modal-bismillah ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="popup-content">
+        <div class="popup-bismillah ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <div class="popup-kicker">Nikah Ceremony</div>
+        <div class="popup-guest ur" id="modal-guest-pill">بصد احترام و خلوص، مہمانِ گرامی کے نام</div>
 
-    <div class="monogram-emblem" aria-hidden="true">
-      <svg viewBox="0 0 100 100" fill="none">
-        <rect x="18" y="18" width="64" height="64" stroke="currentColor" stroke-width="0.9" opacity="0.65"/>
-        <rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" stroke="currentColor" stroke-width="0.9" opacity="0.85"/>
-        <circle cx="50" cy="50" r="24" stroke="currentColor" stroke-width="0.6" opacity="0.45"/>
-      </svg>
-      <span>AS</span>
+        <div class="popup-names" id="modal-title">
+          <div class="popup-groom">Abdullah Saeed</div>
+          <div class="popup-amp">&amp;</div>
+          <div class="popup-bride">His Beloved</div>
+        </div>
+
+        <div class="popup-duas-note">Please keep us in your duas</div>
+        <div class="popup-urdu-note ur">ہمیں اپنی نیک دعاؤں میں یاد رکھیے</div>
+
+        <svg class="gold-heart-seal" aria-hidden="true"><use href="#gold-heart"/></svg>
+
+        <div class="popup-date">31 / 12 / 2026</div>
+
+        <button class="open-card-btn" id="open-invite-btn">
+          <span class="ur">دعوت نامہ کھولیں</span>
+          <small>Open Invitation</small>
+        </button>
+      </div>
     </div>
-
-    <div class="modal-guest-line ur" id="modal-guest-pill">بخدمتِ گرامی قدر مہمانِ عزیز</div>
-
-    <div class="modal-names" id="modal-title">
-      <div class="modal-groom">Abdullah Saeed</div>
-      <div class="modal-wed-line">Wed With</div>
-      <div class="modal-bride">His Beloved</div>
-    </div>
-
-    <p class="modal-desc ur">
-      مسرتوں اور دعاؤں سے مزین اس بابرکت شام میں آپ کی شرکت ہمارے لیے باعثِ اعزاز و رحمت ہوگی۔
-    </p>
-
-    <div class="modal-meta">31 December 2026 · 8:00 PM</div>
-
-    <button class="modal-open-btn" id="open-invite-btn">
-      <span class="btn-ur">دعوت نامہ ملاحظہ فرمائیں</span>
-      <span class="btn-en">Open Invitation</span>
-    </button>
   </div>
 </div>
 
 <!-- NAVBAR -->
 <nav id="navbar">
-  <div class="nav-brand">
-    <div class="nav-logo">A · S</div>
-    <span class="nav-brand-sub">Nikah Suite</span>
-  </div>
+  <div class="nav-brand">Abdullah Saeed</div>
   <button id="nav-toggle" aria-label="مینو" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -924,7 +971,7 @@
 <!-- FLOATING CONTROLS -->
 <div class="floating-controls">
   <button class="float-btn" id="reopen-btn" title="دعوت نامہ کارڈ" aria-label="دعوت نامہ کارڈ دوبارہ دیکھیں">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
     </svg>
   </button>
@@ -935,185 +982,136 @@
   </button>
 </div>
 <audio id="bg-music" loop>
-  <!-- اختیاری: اپنی نشید کی mp3 فائل یہاں شامل کریں -->
   <!-- <source src="nasheed.mp3" type="audio/mpeg"> -->
 </audio>
 
-<!-- ═══════════════ 1. EDITORIAL HERO ═══════════════ -->
-<section id="hero">
-  <div class="editorial-suite">
-    <div class="suite-topbar">
-      <span>Nikah Ceremony</span>
-      <span class="ar-center">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
-      <span>31 · 12 · 2026</span>
-    </div>
+<!-- ═══════════════ MAIN INVITATION SUITE ═══════════════ -->
+<main class="page-shell">
 
-    <div class="hero-guest-banner ur" id="hero-guest-banner">اہلِ خانہ و سعید فیملی کی جانب سے پُرخلوص دعوت</div>
+  <!-- 1. HERO PRINTED ARCH CARD -->
+  <section id="hero" class="hero-card cotton-paper">
+    <div class="hero-arch">
+      <svg class="hero-floral-tr" aria-hidden="true"><use href="#floral-bouquet"/></svg>
+      <svg class="hero-floral-bl" aria-hidden="true"><use href="#floral-bouquet"/></svg>
 
-    <p class="hero-invite ur">
-      اللہ ربّ العزت کے فضل و کرم اور سنتِ نبوی ﷺ کی پیروی میں،<br>
-      آپ کو مسرت و احترام کے ساتھ نکاح کی بابرکت تقریب میں شرکت کی دعوت دی جاتی ہے
-    </p>
+      <div class="hero-inner">
+        <div class="hero-bismillah ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <div class="hero-family-line ur" id="hero-guest-banner">سعید فیملی کی جانب سے پُرخلوص دعوت</div>
+        <div class="hero-ceremony-tag">Nikah Ceremony</div>
 
-    <div class="names-sculpture">
-      <div class="name-groom">Abdullah Saeed</div>
-      <div class="name-wed-divider"><span>Wed With</span></div>
-      <div class="name-bride">His Beloved</div>
-      <div class="name-urdu-sub ur">عبداللہ سعید &nbsp;•&nbsp; رفیقۂ حیات</div>
-    </div>
+        <p class="hero-invite-prose ur">
+          اللہ ربّ العزت کے فضل و کرم اور سنتِ مطہرہ کی پیروی میں،<br>
+          آپ کو مسرت و احترام کے ساتھ شرکت کی دعوت دی جاتی ہے
+        </p>
 
-    <div class="hero-event-meta">
-      <span>Thursday</span>
-      <span>•</span>
-      <span>31 December 2026</span>
-      <span>•</span>
-      <span>8:00 PM</span>
-    </div>
+        <div class="hero-names">
+          <div class="hero-groom">Abdullah Saeed</div>
+          <div class="hero-amp">&amp;</div>
+          <div class="hero-bride">His Beloved</div>
+          <div class="hero-urdu-pair ur">عبداللہ سعید &nbsp;•&nbsp; رفیقۂ حیات</div>
+        </div>
 
-    <div class="hero-actions">
-      <button type="button" class="btn-editorial ur" id="cal-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/>
-        </svg>
-        <span>کیلنڈر میں محفوظ کریں</span>
-      </button>
-      <button type="button" class="btn-editorial ur" id="share-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-          <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
-        </svg>
-        <span>دعوت نامہ شیئر کریں</span>
-      </button>
-    </div>
-  </div>
-</section>
+        <div class="hero-duas-line">Please keep us in your duas</div>
 
-<!-- ═══════════════ 2. MINIMALIST EMERALD COUNTDOWN ═══════════════ -->
-<section id="countdown">
-  <div class="section-head light reveal">
-    <span class="section-eyebrow">Counting Down to the Blessed Day</span>
-    <h2 class="ur">تقریبِ نکاح میں باقی وقت</h2>
-  </div>
+        <svg class="hero-heart-seal" aria-hidden="true"><use href="#gold-heart"/></svg>
 
-  <div class="countdown-rail reveal">
-    <div class="countdown-cell">
-      <span class="countdown-number" id="cd-days">00</span>
-      <span class="countdown-label ur">دن</span>
-    </div>
-    <div class="countdown-cell">
-      <span class="countdown-number" id="cd-hours">00</span>
-      <span class="countdown-label ur">گھنٹے</span>
-    </div>
-    <div class="countdown-cell">
-      <span class="countdown-number" id="cd-mins">00</span>
-      <span class="countdown-label ur">منٹ</span>
-    </div>
-    <div class="countdown-cell">
-      <span class="countdown-number" id="cd-secs">00</span>
-      <span class="countdown-label ur">سیکنڈ</span>
-    </div>
-  </div>
-</section>
+        <div class="hero-date-line">31 / 12 / 2026 &nbsp;•&nbsp; 8:00 PM</div>
 
-<!-- ═══════════════ 3. PROPHETIC BLESSING ═══════════════ -->
-<section id="blessing">
-  <div class="blessing-inner reveal">
+        <div class="hero-actions">
+          <button type="button" class="stationery-btn ur" id="cal-btn">کیلنڈر میں محفوظ کریں</button>
+          <button type="button" class="stationery-btn ur" id="share-btn">دعوت نامہ شیئر کریں</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COLORFUL COUNTDOWN BANNER -->
+  <section id="countdown" class="countdown-card reveal">
+    <h2 class="countdown-title ur">تقریبِ نکاح میں باقی وقت</h2>
+    <div class="countdown-grid">
+      <div class="countdown-box">
+        <span class="countdown-number" id="cd-days">00</span>
+        <span class="countdown-label ur">دن</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-number" id="cd-hours">00</span>
+        <span class="countdown-label ur">گھنٹے</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-number" id="cd-mins">00</span>
+        <span class="countdown-label ur">منٹ</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-number" id="cd-secs">00</span>
+        <span class="countdown-label ur">سیکنڈ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROPHETIC BLESSING CARD -->
+  <section id="blessing" class="blessing-card reveal">
     <div class="blessing-arabic ar">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
     <p class="blessing-urdu ur">
       "اللہ تم دونوں کو برکت عطا فرمائے، تم پر رحمت نازل کرے اور تم دونوں کو خیر و بھلائی پر اکٹھا فرمائے۔"
     </p>
-    <span class="blessing-ref">Sunan Abi Dawud · Prophetic Blessing for Nikah</span>
-  </div>
-</section>
+  </section>
 
-<!-- ═══════════════ 4. ARCHITECTURAL DETAILS BENTO ═══════════════ -->
-<section id="details">
-  <div class="section-head reveal">
-    <span class="section-eyebrow">Ceremony Information</span>
-    <h2 class="ur">تقریب کی تفصیلات</h2>
-  </div>
+  <!-- 4. TINTED STATIONERY DETAILS INSERT CARDS -->
+  <section id="details">
+    <h2 class="details-heading ur reveal">تقریب کی تفصیلات</h2>
 
-  <div class="details-grid">
-    <div class="detail-card reveal">
-      <div class="detail-meta-row" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
-        </svg>
-        <span class="detail-num">01 / Date</span>
+    <div class="details-grid">
+      <div class="insert-card stock-sky reveal">
+        <svg class="insert-sprig" aria-hidden="true"><use href="#floral-sprig"/></svg>
+        <h3 class="ur">تاریخ</h3>
+        <p class="ur">
+          جمعرات، 31 دسمبر 2026
+          <span class="insert-sub">Thursday, 31 December 2026</span>
+        </p>
       </div>
-      <h3 class="ur">تاریخ</h3>
-      <p class="ur">
-        جمعرات، 31 دسمبر 2026
-        <span class="detail-en">Thursday, December 31, 2026</span>
-      </p>
+
+      <div class="insert-card stock-sage reveal">
+        <svg class="insert-sprig" aria-hidden="true"><use href="#floral-sprig"/></svg>
+        <h3 class="ur">اوقاتِ تقریب</h3>
+        <p class="ur">
+          استقبال: شام 6:30 بجے<br>
+          نکاح: رات 8:00 بجے
+          <span class="insert-sub">Reception 6:30 PM · Nikah 8:00 PM</span>
+        </p>
+      </div>
+
+      <div class="insert-card stock-blush reveal">
+        <svg class="insert-sprig" aria-hidden="true"><use href="#floral-sprig"/></svg>
+        <h3 class="ur">مقامِ تقریب</h3>
+        <p class="ur">
+          مرکزی مسجد / مارکی ہال<br>
+          یہاں شہر اور مکمل پتہ درج کریں
+          <span class="insert-sub">Grand Nikah Marquee / Masjid</span>
+        </p>
+        <button type="button" class="insert-btn ur" id="map-btn">گوگل میپ دیکھیں</button>
+      </div>
+
+      <div class="insert-card stock-gold reveal">
+        <svg class="insert-sprig" aria-hidden="true"><use href="#floral-sprig"/></svg>
+        <h3 class="ur">رابطہ و رہنمائی</h3>
+        <p class="ur">
+          مزید رہنمائی کے لیے رابطہ فرمائیں
+          <span class="insert-sub">+92 300 0000000</span>
+        </p>
+        <button type="button" class="insert-btn ur" id="copy-phone-btn">نمبر کاپی کریں</button>
+      </div>
     </div>
 
-    <div class="detail-card reveal">
-      <div class="detail-meta-row" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-        </svg>
-        <span class="detail-num">02 / Schedule</span>
-      </div>
-      <h3 class="ur">اوقاتِ تقریب</h3>
-      <p class="ur">
-        استقبال: شام 6:30 بجے<br>
-        نکاح: رات 8:00 بجے
-        <span class="detail-en">Reception 6:30 PM · Nikah 8:00 PM</span>
-      </p>
+    <div class="hosts-card reveal">
+      <div class="ur">بصد احترام و خلوص: اہلِ خانہ و سعید فیملی — آپ کے منتظر</div>
+      <small>With Warmest Regards · The Saeed Family</small>
     </div>
+  </section>
 
-    <div class="detail-card reveal">
-      <div class="detail-meta-row" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21s-6-5.3-6-11a6 6 0 1112 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>
-        </svg>
-        <span class="detail-num">03 / Venue</span>
-      </div>
-      <h3 class="ur">مقامِ تقریب</h3>
-      <p class="ur">
-        مرکزی مسجد / مارکی ہال<br>
-        یہاں شہر اور مکمل پتہ درج کریں
-        <span class="detail-en">Grand Nikah Marquee / Masjid</span>
-      </p>
-      <button type="button" class="detail-action ur" id="map-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 21s-6-5.3-6-11a6 6 0 1112 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>
-        </svg>
-        <span>گوگل میپ دیکھیں</span>
-      </button>
-    </div>
+</main>
 
-    <div class="detail-card reveal">
-      <div class="detail-meta-row" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/>
-        </svg>
-        <span class="detail-num">04 / Contact</span>
-      </div>
-      <h3 class="ur">رابطہ و رہنمائی</h3>
-      <p class="ur">
-        مزید رہنمائی کے لیے رابطہ فرمائیں
-        <span class="detail-en">+92 300 0000000</span>
-      </p>
-      <button type="button" class="detail-action ur" id="copy-phone-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-        </svg>
-        <span>نمبر کاپی کریں</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="hosts-signature reveal">
-    <div class="ur">بصد احترام و خلوص: اہلِ خانہ و سعید فیملی — آپ کے منتظر</div>
-    <small>Cordially Hosted by the Saeed Family</small>
-  </div>
-</section>
-
-<!-- ═══════════════ 5. FOOTER ═══════════════ -->
+<!-- 5. FOOTER -->
 <footer id="footer">
-  <div class="footer-rule"></div>
   <p class="footer-dua ar">
     رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ<br>
     وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
@@ -1121,7 +1119,7 @@
   <p class="footer-quote">
     "And of His signs is that He created for you from yourselves mates that you may find tranquillity in them." — Surah Ar-Rum 30:21
   </p>
-  <p class="footer-made">Abdullah Saeed · Nikah 2026</p>
+  <p class="footer-made">Abdullah Saeed · 31 / 12 / 2026</p>
 </footer>
 
 <!-- ═══════════════ JAVASCRIPT ═══════════════ -->
@@ -1140,12 +1138,12 @@
     const params = new URLSearchParams(window.location.search);
     const guest = (params.get('to') || params.get('guest') || '').trim();
     if (guest) {
-      document.getElementById('modal-guest-pill').textContent = `بخدمتِ گرامی قدر، ${guest}`;
+      document.getElementById('modal-guest-pill').textContent = `بصد احترام، محترم ${guest} کے نام`;
       document.getElementById('hero-guest-banner').textContent = `محترم ${guest} — آپ کی آمد کا انتظار رہے گا`;
     }
   })();
 
-  /* Gentle Web Audio Chime & Ambient Pad */
+  /* Gentle Chime & Ambient Pad */
   let audioCtx = null;
   let padPlaying = false;
   let padNodes = [];
@@ -1165,16 +1163,16 @@
         const start = audioCtx.currentTime + idx * 0.1;
         gain.gain.setValueAtTime(0.001, start);
         gain.gain.exponentialRampToValueAtTime(0.05, start + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.45);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(start);
-        osc.stop(start + 1.55);
+        osc.stop(start + 1.5);
       });
     } catch (_) {}
   }
 
-  /* Subtle Champagne Dust Burst */
+  /* Gold Sparkle Dust */
   function launchSparkles() {
     const canvas = document.getElementById('sparkle-canvas');
     const ctx = canvas.getContext('2d');
@@ -1182,15 +1180,15 @@
     canvas.height = window.innerHeight;
     const cx = canvas.width / 2;
     const cy = canvas.height / 2;
-    const palette = ['#C6A45E', '#EAD9B1', '#FFFFFF', '#173126'];
-    const particles = Array.from({ length: 48 }, () => {
+    const palette = ['#F5DF9D', '#C89D3C', '#DE8F89', '#7BA7C9', '#FFFFFF'];
+    const particles = Array.from({ length: 46 }, () => {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 2 + Math.random() * 5.2;
+      const speed = 2 + Math.random() * 5;
       return {
         x: cx, y: cy,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 1.2,
-        r: 1.5 + Math.random() * 2.6,
+        r: 1.6 + Math.random() * 2.5,
         alpha: 1,
         color: palette[Math.floor(Math.random() * palette.length)]
       };
@@ -1209,13 +1207,13 @@
         }
       });
       frame++;
-      if (frame < 65) requestAnimationFrame(step);
+      if (frame < 64) requestAnimationFrame(step);
       else ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
     requestAnimationFrame(step);
   }
 
-  /* Split-Curtain Modal Controls */
+  /* Popup Controls */
   const welcomeModal = document.getElementById('welcome-modal');
   function openInvitation() {
     welcomeModal.classList.add('closing');
@@ -1274,7 +1272,7 @@
   /* Scroll Reveal */
   const revealObs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
   /* Save to Calendar (.ics) */
