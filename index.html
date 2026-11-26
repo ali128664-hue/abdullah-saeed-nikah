@@ -241,22 +241,44 @@
     }
 
     .open-card-btn {
+      position: relative; overflow: hidden;
       width: 100%; max-width: 265px;
-      padding: 0.8rem 1.4rem;
-      border: 1px solid var(--gold);
+      padding: 0.85rem 1.5rem;
+      border: 1px solid rgba(245,223,157,0.75);
       border-radius: 50px;
       background: linear-gradient(135deg, var(--royal-teal), var(--slate-blue));
       color: var(--gold-lt);
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(15,39,54,0.28);
-      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 10px 26px rgba(15,39,54,0.28), 0 0 0 0 rgba(200,157,60,0.25);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
       display: inline-flex; flex-direction: column;
       align-items: center; justify-content: center;
       touch-action: manipulation;
     }
-    .open-card-btn:hover, .open-card-btn:active {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(15,39,54,0.38);
+    .open-card-btn::after,
+    .stationery-btn::after,
+    .insert-btn::after {
+      content: '';
+      position: absolute; top: 0; left: -120%;
+      width: 65%; height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.28) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .open-card-btn:hover::after,
+    .stationery-btn:hover::after,
+    .insert-btn:hover::after {
+      left: 135%;
+    }
+    .open-card-btn:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 16px 36px rgba(15,39,54,0.38), 0 0 0 5px rgba(200,157,60,0.16);
+      border-color: var(--gold-lt);
+    }
+    .open-card-btn:active {
+      transform: translateY(0) scale(0.97);
+      transition-duration: 0.12s;
     }
     .open-card-btn .ur {
       font-size: clamp(0.95rem, 3.2vw, 1.06rem);
@@ -346,10 +368,14 @@
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; color: var(--gold-lt);
       box-shadow: 0 8px 22px rgba(9,25,36,0.35);
-      transition: transform 0.25s;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .float-btn svg { width: 19px; height: 19px; }
-    .float-btn:hover { transform: scale(1.08); }
+    .float-btn:hover {
+      transform: translateY(-2px) scale(1.08);
+      box-shadow: 0 12px 28px rgba(9,25,36,0.45), 0 0 0 4px rgba(245,223,157,0.16);
+    }
+    .float-btn:active { transform: scale(0.95); transition-duration: 0.12s; }
     .float-btn.playing { animation: pulseRing 1.6s ease-in-out infinite; }
 
     .music-wave { display: flex; gap: 2.5px; align-items: center; height: 15px; }
@@ -515,20 +541,30 @@
       justify-content: center; gap: 0.75rem;
     }
     .stationery-btn {
-      padding: 0.55rem 1.35rem;
+      position: relative; overflow: hidden;
+      padding: 0.6rem 1.5rem;
       border-radius: 50px;
-      border: 1px solid var(--slate-blue);
+      border: 1px solid rgba(43, 95, 126, 0.55);
       background: linear-gradient(135deg, var(--sky-soft), #FFFFFF);
       color: var(--royal-teal);
       font-family: 'Noto Nastaliq Urdu', serif;
       font-size: clamp(0.84rem, 2.7vw, 0.94rem);
       font-weight: 700; line-height: 1.85;
-      cursor: pointer; transition: transform 0.2s, background 0.2s, color 0.2s;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(25,66,88,0.08);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.42s ease, color 0.35s ease, border-color 0.35s ease;
       touch-action: manipulation;
     }
     .stationery-btn:hover {
-      background: var(--royal-teal); color: var(--gold-lt);
-      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--royal-teal), var(--slate-blue));
+      color: var(--gold-lt);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(25,66,88,0.22);
+    }
+    .stationery-btn:active {
+      transform: translateY(0) scale(0.97);
+      transition-duration: 0.12s;
     }
 
     @media (max-width: 520px) {
@@ -709,19 +745,31 @@
       color: var(--ink-soft); direction: ltr;
     }
     .insert-btn {
-      position: relative; z-index: 2;
-      display: inline-block; margin-top: 0.85rem;
-      padding: 0.42rem 1.25rem;
+      position: relative; z-index: 2; overflow: hidden;
+      display: inline-block; margin-top: 0.9rem;
+      padding: 0.48rem 1.4rem;
       border-radius: 50px;
-      border: 1px solid var(--slate-blue);
+      border: 1px solid rgba(43, 95, 126, 0.5);
       background: var(--white);
       color: var(--royal-teal);
       font-family: 'Noto Nastaliq Urdu', serif;
       font-size: 0.85rem; font-weight: 700;
       line-height: 1.85; cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 4px 14px rgba(15,39,54,0.07);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.38s ease, color 0.35s ease, border-color 0.35s ease;
+      touch-action: manipulation;
     }
-    .insert-btn:hover { background: var(--royal-teal); color: var(--gold-lt); }
+    .insert-btn:hover {
+      background: linear-gradient(135deg, var(--royal-teal), var(--slate-blue));
+      color: var(--gold-lt);
+      border-color: var(--gold);
+      transform: translateY(-2.5px);
+      box-shadow: 0 10px 22px rgba(25,66,88,0.2);
+    }
+    .insert-btn:active {
+      transform: translateY(0) scale(0.97);
+      transition-duration: 0.12s;
+    }
 
     /* Hosts Ribbon */
     .hosts-card {
@@ -774,6 +822,48 @@
       font-size: 0.85rem; letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gold); direction: ltr;
+    }
+
+    /* ══════════════════════════════════════════
+       FALLING WATERCOLOR FLOWERS & PETALS
+    ══════════════════════════════════════════ */
+    .falling-florals {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 10001;
+      overflow: hidden;
+    }
+    .falling-item {
+      position: absolute;
+      top: -45px;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: flowerDrift linear infinite;
+    }
+    .falling-item svg {
+      width: 100%; height: 100%;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(15,39,54,0.16));
+    }
+
+    @keyframes flowerDrift {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.85);
+      }
+      10% {
+        opacity: var(--petal-op, 0.72);
+      }
+      50% {
+        transform: translate3d(var(--sway-x, 26px), 52vh, 0) rotate(185deg) scale(1);
+      }
+      88% {
+        opacity: var(--petal-op, 0.65);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway-x, 26px) * -0.5), 108vh, 0) rotate(360deg) scale(0.9);
+      }
     }
 
     @keyframes cardLiftIn {
@@ -912,9 +1002,25 @@
     <path d="M24 14 C32 9, 41 12, 46 20" stroke="#FFFBE4" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
     <path d="M50 88 C45 84, 8 56, 8 29 C8 13, 21 4, 34 4 C42 4, 47 9, 50 15 C53 9, 58 4, 66 4 C79 4, 92 13, 92 29 C92 56, 55 84, 50 88 Z" stroke="#8C6414" stroke-width="1" fill="none"/>
   </symbol>
+
+  <!-- Mini Falling Blossom & Petal Symbols -->
+  <symbol id="mini-blossom" viewBox="0 0 32 32">
+    <ellipse cx="16" cy="7.5" rx="4.6" ry="6.2" fill="currentColor" opacity="0.88"/>
+    <ellipse cx="24" cy="13.5" rx="4.6" ry="6.2" transform="rotate(72 24 13.5)" fill="currentColor" opacity="0.82"/>
+    <ellipse cx="21" cy="23" rx="4.6" ry="6.2" transform="rotate(144 21 23)" fill="currentColor" opacity="0.9"/>
+    <ellipse cx="11" cy="23" rx="4.6" ry="6.2" transform="rotate(-144 11 23)" fill="currentColor" opacity="0.84"/>
+    <ellipse cx="8" cy="13.5" rx="4.6" ry="6.2" transform="rotate(-72 8 13.5)" fill="currentColor" opacity="0.88"/>
+    <circle cx="16" cy="16" r="3.1" fill="#F2D479"/>
+  </symbol>
+
+  <symbol id="mini-petal" viewBox="0 0 24 24">
+    <path d="M12 2 C18 6, 21 14, 15 20 C11 23, 5 20, 4 14 C3 8, 8 4, 12 2 Z" fill="currentColor" opacity="0.85"/>
+    <path d="M12 4 Q11 12 10 19" stroke="#FFFFFF" stroke-width="0.9" fill="none" opacity="0.38"/>
+  </symbol>
 </svg>
 
 <div id="progress-bar"></div>
+<div class="falling-florals" id="falling-florals" aria-hidden="true"></div>
 <canvas id="sparkle-canvas"></canvas>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1251,6 +1357,40 @@
     toggle.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
   }
+
+  /* Falling Watercolor Flowers & Petals */
+  (function initFallingFlorals() {
+    const container = document.getElementById('falling-florals');
+    if (!container) return;
+    const palette = ['#7BA7C9', '#DE8F89', '#F2C6B8', '#8BB09C', '#E8C76A', '#4C84A6'];
+    const total = 18;
+    for (let i = 0; i < total; i++) {
+      const el = document.createElement('div');
+      el.className = 'falling-item';
+      const isFlower = i % 3 === 0;
+      const size = isFlower ? (18 + Math.random() * 10) : (13 + Math.random() * 9);
+      const sway = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 28);
+      const dur  = 11 + Math.random() * 9;
+      const delay = -(Math.random() * dur); // Start mid-fall smoothly
+      const color = palette[i % palette.length];
+      el.style.cssText = `
+        left:${Math.random() * 98}%;
+        width:${size}px;
+        height:${size}px;
+        color:${color};
+        --sway-x:${sway.toFixed(1)}px;
+        --petal-op:${(0.48 + Math.random() * 0.28).toFixed(2)};
+        animation-duration:${dur.toFixed(2)}s;
+        animation-delay:${delay.toFixed(2)}s;
+      `;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', isFlower ? '#mini-blossom' : '#mini-petal');
+      svg.appendChild(use);
+      el.appendChild(svg);
+      container.appendChild(el);
+    }
+  })();
 
   /* Live Countdown */
   const weddingDate = new Date(2026, 11, 31, 20, 0, 0);
