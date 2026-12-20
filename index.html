@@ -534,6 +534,7 @@
       text-wrap: balance;
     }
     .hero-family-line {
+      text-wrap: balance;
       font-family: 'Noto Nastaliq Urdu', serif;
       font-size: clamp(0.92rem, 3vw, 1.08rem);
       color: var(--sage);
@@ -931,10 +932,16 @@
       line-height: 2.1;
     }
     .hosts-card small {
-      display: block; margin-top: 0.2rem;
+      display: block; margin-top: 0.6rem;
       font-family: 'Cormorant Garamond', serif;
-      font-style: italic; font-size: 0.96rem;
-      color: rgba(255,255,255,0.85); direction: ltr;
+      font-style: italic; font-size: 1rem;
+      color: rgba(255,255,255,0.9); direction: ltr;
+    }
+    .hosts-card strong {
+      display: block; margin-top: 0.15rem;
+      font-style: normal; font-weight: 600;
+      font-size: clamp(1.18rem, 4.5vw, 1.45rem);
+      color: var(--gold-lt); text-wrap: balance;
     }
 
     /* ══════════════════════════════════════════
@@ -1307,7 +1314,10 @@
       <div class="hero-inner">
         <div class="hero-bismillah ar" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
         <p class="hero-translation" lang="en" dir="ltr">In the name of Allah, Most Gracious, Most Merciful</p>
-        <div class="hero-family-line ur" id="hero-guest-banner">سعید فیملی کی جانب سے پُرخلوص دعوت</div>
+        <div class="hero-family-line ur">
+          <div id="hero-guest-banner"></div>
+          مسٹر اینڈ مسز طارق سعید طاہر کی جانب سے پُرخلوص دعوتِ نکاح
+        </div>
         <p class="hero-invite-prose ur">آپ کو تقریبِ نکاح میں شرکت کی دعوت دی جاتی ہے۔</p>
         <p class="hero-ceremony-tag" lang="en" dir="ltr">We invite you to join us<strong>for the Nikkah Ceremony of</strong></p>
 
@@ -1396,7 +1406,9 @@
 
     <div class="hosts-card reveal">
       <div class="ur">آپ کی آمد ہمارے لیے باعثِ مسرت ہوگی۔ ہمیں اپنی دعاؤں میں یاد رکھیے۔</div>
-      <small lang="en">Please keep us in your duas · The Saeed Family</small>
+      <small lang="en" dir="ltr">With Warmest Regards
+        <strong>Mr. &amp; Mrs. Tariq Saeed Tahir</strong>
+      </small>
     </div>
   </section>
 
@@ -1720,7 +1732,7 @@
     return [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Saeed Family//Nikkah Invitation//EN',
+      'PRODID:-//Mr. & Mrs. Tariq Saeed Tahir//Nikkah Invitation//EN',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
       'UID:abdullah-saeed-nikah-2026@invite',
