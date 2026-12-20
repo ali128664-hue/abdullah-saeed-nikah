@@ -449,17 +449,17 @@
       box-shadow: 0 12px 28px rgba(9,25,36,0.45), 0 0 0 4px rgba(245,223,157,0.16);
     }
     .float-btn:active { transform: scale(0.95); transition-duration: 0.12s; }
-    .float-btn.playing { animation: pulseRing 1.6s ease-in-out infinite; }
-
-    .music-wave { display: flex; gap: 2.5px; align-items: center; height: 15px; }
-    .music-wave span {
-      display: block; width: 2.5px; background: var(--gold-lt);
-      border-radius: 3px; animation: waveBar 1s ease-in-out infinite;
+    [data-sound][aria-pressed="true"] .mute-mark,
+    [data-sound][aria-pressed="false"] .sound-waves { display: none; }
+    .nav-sound { display: none; }
+    @media (max-width: 720px) {
+      .nav-sound {
+        display: grid; place-items: center; width: 44px; height: 44px;
+        border: 0; background: transparent; color: var(--gold-lt);
+        cursor: pointer; margin-right: auto; margin-left: 0.35rem;
+      }
+      #navbar .nav-brand { font-size: clamp(1.4rem, 6vw, 1.75rem); }
     }
-    .music-wave span:nth-child(2) { animation-delay: 0.12s; }
-    .music-wave span:nth-child(3) { animation-delay: 0.24s; }
-    .music-wave span:nth-child(4) { animation-delay: 0.36s; }
-    .music-wave.paused span { animation-play-state: paused; height: 5px !important; }
 
     #toast {
       position: fixed; bottom: 1.5rem; right: 50%;
@@ -1025,15 +1025,6 @@
       0%, 100% { transform: translateY(0) scale(1); }
       50%      { transform: translateY(-3px) scale(1.03); }
     }
-    @keyframes pulseRing {
-      0%   { box-shadow: 0 0 0 0 rgba(245,223,157,0.5); }
-      70%  { box-shadow: 0 0 0 10px rgba(245,223,157,0); }
-      100% { box-shadow: 0 0 0 0 rgba(245,223,157,0); }
-    }
-    @keyframes waveBar {
-      0%, 100% { height: 5px; }
-      50%      { height: 14px; }
-    }
     @media (max-width: 520px) {
       .popup-groom, .popup-bride, .hero-groom, .hero-bride { text-wrap: balance; }
       .hero-arch { padding-bottom: 3.75rem; }
@@ -1274,6 +1265,13 @@
 <!-- NAVBAR -->
 <nav id="navbar" aria-label="دعوت نامے کے حصے">
   <div class="nav-brand" lang="en">Abdullah &amp; Alisha</div>
+  <button type="button" class="nav-sound" data-sound aria-pressed="false" aria-controls="bg-music" aria-label="پس منظر کی دھن" title="دھن چلائیں">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 9h4l5-4v14l-5-4H2z"/>
+      <path class="sound-waves" d="M15 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/>
+      <path class="mute-mark" d="m16 9 6 6m0-6-6 6"/>
+    </svg>
+  </button>
   <button id="nav-toggle" aria-controls="nav-links" aria-label="مینو" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -1292,15 +1290,15 @@
       <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
     </svg>
   </button>
-  <button class="float-btn" id="music-btn" aria-pressed="false" title="پُرسکون آواز" aria-label="آواز آن یا آف کریں">
-    <div class="music-wave paused" id="wave">
-      <span></span><span></span><span></span><span></span>
-    </div>
+  <button type="button" class="float-btn" id="music-btn" data-sound aria-pressed="false" aria-controls="bg-music" aria-label="پس منظر کی دھن" title="دھن چلائیں">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 9h4l5-4v14l-5-4H2z"/>
+      <path class="sound-waves" d="M15 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/>
+      <path class="mute-mark" d="m16 9 6 6m0-6-6 6"/>
+    </svg>
   </button>
 </div>
-<audio id="bg-music" loop>
-  <!-- <source src="nasheed.mp3" type="audio/mpeg"> -->
-</audio>
+<audio id="bg-music" src="./nikkah.mp3" preload="metadata" loop playsinline></audio>
 
 <!-- ═══════════════ MAIN INVITATION SUITE ═══════════════ -->
 <main class="page-shell">
@@ -1471,34 +1469,53 @@
     }
   })();
 
-  /* Gentle Chime & Ambient Pad */
-  let audioCtx = null;
-  let padPlaying = false;
-  let padNodes = [];
+  // One quiet, looping track. Playback always begins from a guest's tap.
+  const music = document.getElementById('bg-music');
+  const soundButtons = document.querySelectorAll('[data-sound]');
+  let wantsMusic = true;
+  let resumeWhenVisible = false;
+  music.volume = 0.66;
 
-  function playWelcomeChime() {
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const notes = [293.66, 369.99, 440.00, 587.33];
-      notes.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        const start = audioCtx.currentTime + idx * 0.1;
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.exponentialRampToValueAtTime(0.05, start + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.45);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(start);
-        osc.stop(start + 1.5);
-      });
-    } catch (_) {}
+  function syncSoundControls() {
+    const playing = !music.paused && !music.error;
+    soundButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(playing));
+      button.title = playing ? 'دھن بند کریں' : 'دھن چلائیں';
+    });
   }
+  async function playMusic() {
+    if (!wantsMusic || !music.paused) return;
+    try {
+      await music.play();
+    } catch (error) {
+      syncSoundControls();
+      if (error.name === 'AbortError') return;
+      showToast(error.name === 'NotAllowedError'
+        ? 'دھن سننے کے لیے آواز کا بٹن دبائیں'
+        : 'دھن نہیں چل سکی، دوبارہ کوشش کریں');
+    }
+  }
+  ['playing', 'pause', 'error'].forEach(type => music.addEventListener(type, syncSoundControls));
+  soundButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      wantsMusic = music.paused;
+      if (wantsMusic) {
+        if (music.error) music.load();
+        playMusic();
+      } else {
+        music.pause();
+      }
+    });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      resumeWhenVisible = !music.paused;
+      music.pause();
+    } else if (resumeWhenVisible) {
+      resumeWhenVisible = false;
+      playMusic();
+    }
+  });
 
   /* Gold Sparkle Dust */
   function launchSparkles() {
@@ -1555,7 +1572,7 @@
   function openInvitation() {
     if (welcomeModal.classList.contains('opening')) return;
     welcomeModal.classList.add('opening');
-    playWelcomeChime();
+    playMusic();
     if (!reduceMotion.matches) launchSparkles();
     setTimeout(() => {
       welcomeModal.classList.add('closing');
@@ -1572,6 +1589,7 @@
   document.getElementById('heart-seal-btn').addEventListener('click', openInvitation);
   document.getElementById('modal-close-btn').addEventListener('click', openInvitation);
   reopenBtn.addEventListener('click', () => {
+    music.pause();
     welcomeModal.inert = false;
     welcomeModal.classList.remove('opening', 'closing');
     lockBackground(true);
@@ -1588,8 +1606,8 @@
     const scrolled = window.scrollY;
     const total = document.body.scrollHeight - window.innerHeight;
     if (total > 0) progBar.style.width = (scrolled / total * 100) + '%';
-    navbar.classList.toggle('show', scrolled > 260);
-    if (scrolled <= 260 && navLinks.classList.contains('open')) closeNav();
+    navbar.classList.toggle('show', scrolled > 72);
+    if (scrolled <= 72 && navLinks.classList.contains('open')) closeNav();
   }
   window.addEventListener('scroll', updateNavbar, { passive: true });
   updateNavbar();
@@ -1790,55 +1808,6 @@
     }
   });
 
-  /* Ambient Sound Toggle */
-  const musicBtn = document.getElementById('music-btn');
-  const bgMusic  = document.getElementById('bg-music');
-  const wave     = document.getElementById('wave');
-
-  function toggleAmbientPad(turnOn) {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      audioCtx = new Ctx();
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    if (turnOn) {
-      padNodes = [220, 293.66, 369.99].map(freq => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.013, audioCtx.currentTime + 0.8);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        return { osc, gain };
-      });
-    } else {
-      padNodes.forEach(({ osc, gain }) => {
-        try {
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
-          osc.stop(audioCtx.currentTime + 0.4);
-        } catch (_) {}
-      });
-      padNodes = [];
-    }
-  }
-
-  musicBtn.addEventListener('click', () => {
-    const hasSrc = bgMusic.querySelector('source');
-    padPlaying = !padPlaying;
-    if (hasSrc) {
-      padPlaying ? bgMusic.play() : bgMusic.pause();
-    } else {
-      toggleAmbientPad(padPlaying);
-    }
-    wave.classList.toggle('paused', !padPlaying);
-    musicBtn.classList.toggle('playing', padPlaying);
-    musicBtn.setAttribute('aria-pressed', String(padPlaying));
-    showToast(padPlaying ? 'پُرسکون آواز آن کر دی گئی' : 'آواز بند کر دی گئی');
-  });
 </script>
 </body>
 </html>
